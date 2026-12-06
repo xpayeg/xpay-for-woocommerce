@@ -10,8 +10,9 @@
  * were still unmarked, and the `or` kept the button.
  *
  * What the gateway controls is the primary button inside the panel — the one
- * that moves money at XPay — through can_refund_order(). These pin the three
- * cases where offering it can only produce an error.
+ * that moves money at XPay — through can_refund_order(). These pin the
+ * cases where offering it can only produce an error, and that an order's
+ * currency is not one of them.
  *
  * @package XPayEG_For_WooCommerce
  */
@@ -20,12 +21,8 @@ class RefundButtonTest extends XPayEG_Integration_Test_Case {
 
 	public function set_up(): void {
 		parent::set_up();
-		// The order-screen note is behind manage_woocommerce, and the
-		// default test user has no capabilities at all.
-		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
-		// The currency guard sits behind the API client, which refuses to
-		// build without a key. A test that never gets past that is testing
-		// the wrong refusal.
+		// Refunds go through the API client, which refuses to build
+		// without a key.
 		$this->configure_gateway(
 			array(
 				'mode'                 => 'test',
@@ -181,79 +178,60 @@ class RefundButtonTest extends XPayEG_Integration_Test_Case {
 	/* ── A store priced in another currency ──────────────────────────── */
 
 	/**
-	 * A full refund works on any currency — the amount is left unstated and
-	 * the platform returns the whole remaining balance at the rate it
-	 * locked. Only a PART refund is impossible, and that is a choice the
-	 * merchant makes in the panel rather than a property of the order, so
-	 * the button belongs there.
+	 * Full and part refunds work in any currency: the amount is stated in
+	 * the order's currency and XPay converts what goes back to the card.
 	 */
 	public function test_a_non_egp_order_still_gets_the_button(): void {
 		$this->assertTrue( $this->gateway()->can_refund_order( $this->paid_order( '100.00', 'USD' ) ) );
 	}
 
 	/**
-	 * And the part-refund the button cannot take is refused with a reason,
-	 * before any HTTP call. Sending it would move EGP 25 for a $25 refund.
+	 * A part refund of an order priced in USD goes to XPay as the USD
+	 * figure the merchant typed. XPay reads it in the payment's price
+	 * currency and converts what goes back to the card itself.
 	 */
-	public function test_a_part_refund_of_a_non_egp_order_is_refused_with_a_reason(): void {
-		$order  = $this->paid_order( '100.00', 'USD' );
+	public function test_a_part_refund_of_a_non_egp_order_is_sent_in_the_order_currency(): void {
+		$order = $this->paid_order( '100.00', 'USD' );
+		$sent  = array();
+		add_filter(
+			'pre_http_request',
+			function ( $preempt, $args, $url ) use ( &$sent ) {
+				if ( false === strpos( (string) $url, '/refunds' ) ) {
+					return $preempt;
+				}
+				$sent[] = json_decode( (string) $args['body'], true );
+				return array(
+					'response' => array( 'code' => 200 ),
+					'body'     => wp_json_encode(
+						array(
+							'id'                 => 're_test_usd',
+							'status'             => XPayEG_Refund_Status::SUCCEEDED,
+							'amount'             => 2500,
+							'currency'           => 'USD',
+							'presentmentDetails' => array(
+								'presentmentAmount'   => 125000,
+								'presentmentCurrency' => 'EGP',
+								'exchangeRate'        => 50,
+							),
+						)
+					),
+					'headers'  => array(),
+				);
+			},
+			2,
+			3
+		);
+
 		$result = $this->gateway()->process_refund( $order->get_id(), 25.0, '' );
 
-		$this->assertInstanceOf( 'WP_Error', $result );
-		$this->assertStringContainsString(
-			'EGP',
-			$result->get_error_message(),
-			'The merchant has to be told WHY, not just refused.'
-		);
+		$this->assertTrue( $result );
+		$this->assertCount( 1, $sent );
+		$this->assertSame( 2500, $sent[0]['amount'], 'The refund amount is the order currency figure, never converted to EGP.' );
 	}
 
 	/* ── Not an order at all ─────────────────────────────────────────── */
 
 	public function test_a_missing_order_is_refused_rather_than_fataling(): void {
 		$this->assertFalse( $this->gateway()->can_refund_order( false ) );
-	}
-
-	/* ── Telling the merchant, before they hit the wall ──────────────── */
-
-	private function currency_note( WC_Order $order ): string {
-		ob_start();
-		XPayEG_Order_Panel::render_refund_currency_note( $order->get_id() );
-		return (string) ob_get_clean();
-	}
-
-	public function test_a_non_egp_order_is_told_where_part_refunds_happen(): void {
-		$note = $this->currency_note( $this->paid_order( '100.00', 'USD' ) );
-
-		$this->assertStringContainsString( 'USD', $note );
-		$this->assertStringContainsString( 'EGP', $note );
-		$this->assertStringContainsString( 'dashboard', $note, 'The merchant must be told where to go, not just what fails.' );
-	}
-
-	public function test_an_egp_order_is_told_nothing_it_does_not_need(): void {
-		$this->assertSame( '', $this->currency_note( $this->paid_order( '100.00', 'EGP' ) ) );
-	}
-
-	/**
-	 * An order with no payment behind it has nothing to refund anywhere, so
-	 * the note would only be noise.
-	 */
-	public function test_an_unpaid_non_egp_order_gets_no_note(): void {
-		$order = new WC_Order();
-		$order->set_payment_method( 'xpayeg' );
-		$order->set_currency( 'USD' );
-		$order->set_total( '100.00' );
-		$order->save();
-
-		$this->assertSame( '', $this->currency_note( $order ) );
-	}
-
-	public function test_another_gateways_order_gets_no_note(): void {
-		$order = new WC_Order();
-		$order->set_payment_method( 'cod' );
-		$order->set_currency( 'USD' );
-		$order->update_meta_data( XPayEG_Constants::META_PAYMENT_INTENT, 'pi_x' );
-		$order->save();
-
-		$this->assertSame( '', $this->currency_note( $order ) );
 	}
 }

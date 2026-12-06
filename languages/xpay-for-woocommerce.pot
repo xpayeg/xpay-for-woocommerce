@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: XPay for WooCommerce 1.1.1\n"
+"Project-Id-Version: XPay for WooCommerce 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/xpay-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-08T16:32:11+00:00\n"
+"POT-Creation-Date: 2026-12-06T05:29:34+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: xpay-for-woocommerce\n"
@@ -31,7 +31,7 @@ msgstr ""
 
 #. Author of the plugin
 #: xpay-for-woocommerce.php
-#: includes/admin/class-xpayeg-order-panel.php:45
+#: includes/admin/class-xpayeg-order-panel.php:44
 #: includes/gateway/class-xpayeg-gateway.php:67
 #: includes/gateway/class-xpayeg-gateway.php:108
 msgid "XPay"
@@ -75,7 +75,7 @@ msgid "Payment Methods"
 msgstr ""
 
 #: includes/admin/class-xpayeg-admin-screen.php:178
-#: includes/admin/class-xpayeg-admin-screen.php:494
+#: includes/admin/class-xpayeg-admin-screen.php:499
 msgid "Settings"
 msgstr ""
 
@@ -112,357 +112,351 @@ msgid "This only changes the order of XPay methods. Manage all payment methods i
 msgstr ""
 
 #: includes/admin/class-xpayeg-admin-screen.php:244
-#: includes/admin/class-xpayeg-admin-screen.php:568
+#: includes/admin/class-xpayeg-admin-screen.php:573
 msgid "Save changes"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:290
+#: includes/admin/class-xpayeg-admin-screen.php:295
 msgid "Apple Pay needs a one-time setup before you can turn it on."
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:290
+#: includes/admin/class-xpayeg-admin-screen.php:295
 msgid "Read the setup guide"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:293
+#: includes/admin/class-xpayeg-admin-screen.php:298
 msgid "Apple Pay is on but hidden at checkout until setup is complete."
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:297
+#: includes/admin/class-xpayeg-admin-screen.php:302
 msgid "XPay dashboard setup"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:297
+#: includes/admin/class-xpayeg-admin-screen.php:302
 msgid "Complete"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:297
+#: includes/admin/class-xpayeg-admin-screen.php:302
 msgid "Not complete"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:298
+#: includes/admin/class-xpayeg-admin-screen.php:303
 msgid "Domain verification file"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:298
+#: includes/admin/class-xpayeg-admin-screen.php:303
 msgid "Found"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:298
+#: includes/admin/class-xpayeg-admin-screen.php:303
 msgid "Not found"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:302
+#: includes/admin/class-xpayeg-admin-screen.php:307
 msgid "Upload the domain verification file from your Apple Developer account. The plugin serves it at:"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:307
+#: includes/admin/class-xpayeg-admin-screen.php:312
 msgid "Replace the uploaded file"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:307
+#: includes/admin/class-xpayeg-admin-screen.php:312
 msgid "Upload the file"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:311
+#: includes/admin/class-xpayeg-admin-screen.php:316
 msgid "Save changes to check the setup again."
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:329
+#: includes/admin/class-xpayeg-admin-screen.php:334
 msgid "Live mode"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:329
+#: includes/admin/class-xpayeg-admin-screen.php:334
 msgid "Test mode"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:331
+#: includes/admin/class-xpayeg-admin-screen.php:336
 msgid "Open XPay dashboard"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:349
+#: includes/admin/class-xpayeg-admin-screen.php:354
 msgid "Start accepting payments"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:350
+#: includes/admin/class-xpayeg-admin-screen.php:355
 msgid "Connect your XPay account to start accepting payments. Setup is automatic, and card details never touch your server."
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:358
+#: includes/admin/class-xpayeg-admin-screen.php:363
 msgid "Connect with XPay"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:359
+#: includes/admin/class-xpayeg-admin-screen.php:364
 msgid "Starts in test mode. Nothing goes live until you switch it yourself."
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:363
-#: includes/admin/class-xpayeg-admin-screen.php:670
-#: includes/admin/class-xpayeg-admin-screen.php:882
+#: includes/admin/class-xpayeg-admin-screen.php:368
+#: includes/admin/class-xpayeg-admin-screen.php:675
+#: includes/admin/class-xpayeg-admin-screen.php:887
 msgid "Connecting needs your site served over HTTPS."
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:423
+#: includes/admin/class-xpayeg-admin-screen.php:428
 msgid "Account status"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:442
-#: includes/admin/class-xpayeg-admin-screen.php:648
+#: includes/admin/class-xpayeg-admin-screen.php:447
+#: includes/admin/class-xpayeg-admin-screen.php:653
 msgid "Account"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:442
-#: includes/admin/class-xpayeg-admin-screen.php:648
+#: includes/admin/class-xpayeg-admin-screen.php:447
+#: includes/admin/class-xpayeg-admin-screen.php:653
 msgid "Connected"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:442
-#: includes/admin/class-xpayeg-admin-screen.php:648
+#: includes/admin/class-xpayeg-admin-screen.php:447
+#: includes/admin/class-xpayeg-admin-screen.php:653
 msgid "Disconnected"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:443
+#: includes/admin/class-xpayeg-admin-screen.php:448
 msgid "Payments"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:443
+#: includes/admin/class-xpayeg-admin-screen.php:448
 msgid "Awaiting activation"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:443
+#: includes/admin/class-xpayeg-admin-screen.php:448
 msgid "Enabled"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:443
+#: includes/admin/class-xpayeg-admin-screen.php:448
 msgid "Disabled"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:444
-#: includes/admin/class-xpayeg-admin-screen.php:649
+#: includes/admin/class-xpayeg-admin-screen.php:449
+#: includes/admin/class-xpayeg-admin-screen.php:654
 msgid "Webhook"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:444
-#: includes/admin/class-xpayeg-admin-screen.php:649
+#: includes/admin/class-xpayeg-admin-screen.php:449
+#: includes/admin/class-xpayeg-admin-screen.php:654
 msgid "Configured"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:444
-#: includes/admin/class-xpayeg-admin-screen.php:649
+#: includes/admin/class-xpayeg-admin-screen.php:449
+#: includes/admin/class-xpayeg-admin-screen.php:654
 msgid "Not configured"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:450
+#: includes/admin/class-xpayeg-admin-screen.php:455
 msgid "Refresh"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:465
+#: includes/admin/class-xpayeg-admin-screen.php:470
 msgid "Connection actions"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:467
+#: includes/admin/class-xpayeg-admin-screen.php:472
 msgid "Configure connection"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:468
+#: includes/admin/class-xpayeg-admin-screen.php:473
 msgid "Refresh account details"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:470
+#: includes/admin/class-xpayeg-admin-screen.php:475
 msgid "Disconnect"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:498
+#: includes/admin/class-xpayeg-admin-screen.php:503
 #: includes/gateway/class-xpayeg-gateway.php:101
 msgid "Enable XPay"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:498
+#: includes/admin/class-xpayeg-admin-screen.php:503
 msgid "When off, no XPay option appears at checkout."
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:521
+#: includes/admin/class-xpayeg-admin-screen.php:526
 msgid "Enable test mode"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:522
+#: includes/admin/class-xpayeg-admin-screen.php:527
 msgid "Test mode never charges real money."
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:524
+#: includes/admin/class-xpayeg-admin-screen.php:529
 msgid "Live mode cannot be enabled before you have connected a live XPay account."
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:525
+#: includes/admin/class-xpayeg-admin-screen.php:530
 msgid "Connect your live account"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:528
+#: includes/admin/class-xpayeg-admin-screen.php:533
 msgid "Test mode cannot be enabled before you have connected a test XPay account."
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:529
+#: includes/admin/class-xpayeg-admin-screen.php:534
 msgid "Connect your test account"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:544
-#: includes/admin/class-xpayeg-admin-screen.php:547
+#: includes/admin/class-xpayeg-admin-screen.php:549
+#: includes/admin/class-xpayeg-admin-screen.php:552
 #: includes/gateway/class-xpayeg-gateway.php:166
 msgid "Theme"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:549
+#: includes/admin/class-xpayeg-admin-screen.php:554
 msgid "Automatic"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:550
+#: includes/admin/class-xpayeg-admin-screen.php:555
 msgid "Light"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:551
+#: includes/admin/class-xpayeg-admin-screen.php:556
 msgid "Dark"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:559
+#: includes/admin/class-xpayeg-admin-screen.php:564
 msgid "Payment fields use the branding from your XPay dashboard. Automatic matches your checkout theme."
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:562
+#: includes/admin/class-xpayeg-admin-screen.php:567
 #: includes/gateway/class-xpayeg-gateway.php:190
 msgid "Diagnostic logging"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:562
+#: includes/admin/class-xpayeg-admin-screen.php:567
 msgid "Write redacted diagnostic logs to WooCommerce → Status → Logs (source \"xpayeg\"). Failures are always recorded either way."
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:564
+#: includes/admin/class-xpayeg-admin-screen.php:569
 msgid "WPFunnels: force the standard confirmation page"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:564
+#: includes/admin/class-xpayeg-admin-screen.php:569
 msgid "Only relevant when the WPFunnels plugin is active. Keeps shoppers on the normal order-received page after paying, unless you run a working upsell flow."
 msgstr ""
 
 #. translators: %s is the documentation URL.
-#: includes/admin/class-xpayeg-admin-screen.php:572
+#: includes/admin/class-xpayeg-admin-screen.php:577
 #, php-format
 msgid "Guides and troubleshooting live at <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">docs.xpay.app</a>."
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:599
+#: includes/admin/class-xpayeg-admin-screen.php:604
 msgid "XPay account and webhooks"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:602
+#: includes/admin/class-xpayeg-admin-screen.php:607
 msgid "XPay account & webhooks"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:603
+#: includes/admin/class-xpayeg-admin-screen.php:608
 msgid "Close"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:609
+#: includes/admin/class-xpayeg-admin-screen.php:614
 #: includes/gateway/class-xpayeg-gateway.php:125
 msgid "Live"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:609
+#: includes/admin/class-xpayeg-admin-screen.php:614
 #: includes/gateway/class-xpayeg-gateway.php:124
 msgid "Test"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:652
+#: includes/admin/class-xpayeg-admin-screen.php:657
 msgid "Connect with XPay in live mode"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:652
+#: includes/admin/class-xpayeg-admin-screen.php:657
 msgid "Connect with XPay in test mode"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:653
+#: includes/admin/class-xpayeg-admin-screen.php:658
 msgid "Connect your XPay account. Payment methods and order updates are set up automatically."
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:658
+#: includes/admin/class-xpayeg-admin-screen.php:663
 msgid "Connect live account"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:658
+#: includes/admin/class-xpayeg-admin-screen.php:663
 msgid "Connect test account"
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:665
+#: includes/admin/class-xpayeg-admin-screen.php:670
 msgid "Reconfigure webhook"
 msgstr ""
 
 #. translators: %s is this store's webhook URL.
-#: includes/admin/class-xpayeg-admin-screen.php:678
+#: includes/admin/class-xpayeg-admin-screen.php:683
 #, php-format
 msgid "Your webhook endpoint is set up. Events are sent to: %s."
 msgstr ""
 
 #. translators: %s is this store's webhook URL.
-#: includes/admin/class-xpayeg-admin-screen.php:680
+#: includes/admin/class-xpayeg-admin-screen.php:685
 #, php-format
 msgid "Webhook events will be sent to: %s."
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:816
+#: includes/admin/class-xpayeg-admin-screen.php:821
 msgid "Just reconfigured. Give it a minute before trying again."
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:823
+#: includes/admin/class-xpayeg-admin-screen.php:828
 msgid "Save this mode's keys first."
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:831
+#: includes/admin/class-xpayeg-admin-screen.php:836
 msgid "Webhook reconfigured. The signing secret was stored for you."
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:861
+#: includes/admin/class-xpayeg-admin-screen.php:866
 msgid "The method list changed while you were editing. Reload the page and try again."
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:868
+#: includes/admin/class-xpayeg-admin-screen.php:873
 msgid "Display order saved."
 msgstr ""
 
-#: includes/admin/class-xpayeg-admin-screen.php:889
+#: includes/admin/class-xpayeg-admin-screen.php:894
 msgid "The connection could not be started. Check that your store can reach XPay and try again."
 msgstr ""
 
-#. translators: 1: the order's currency code, e.g. USD. 2: the currency XPay settles in, e.g. EGP.
-#: includes/admin/class-xpayeg-order-panel.php:85
-#, php-format
-msgid "This order is priced in %1$s and XPay settles in %2$s. You can refund it in full from here. For part of it, use your XPay dashboard: the refund is recorded on this order automatically, usually within a minute."
-msgstr ""
-
-#: includes/admin/class-xpayeg-order-panel.php:105
+#: includes/admin/class-xpayeg-order-panel.php:64
 msgid "This order was not paid with XPay."
 msgstr ""
 
-#: includes/admin/class-xpayeg-order-panel.php:116
+#: includes/admin/class-xpayeg-order-panel.php:75
 msgid "Session:"
 msgstr ""
 
-#: includes/admin/class-xpayeg-order-panel.php:117
+#: includes/admin/class-xpayeg-order-panel.php:76
 msgid "Payment intent:"
 msgstr ""
 
-#: includes/admin/class-xpayeg-order-panel.php:118
+#: includes/admin/class-xpayeg-order-panel.php:77
 msgid "Customer:"
 msgstr ""
 
 #. translators: %d is how many payment attempts were made for this order.
-#: includes/admin/class-xpayeg-order-panel.php:120
+#: includes/admin/class-xpayeg-order-panel.php:79
 #, php-format
 msgid "Attempts: %d"
 msgstr ""
 
-#: includes/blocks/class-xpayeg-blocks-support.php:159
+#: includes/blocks/class-xpayeg-blocks-support.php:216
 #: includes/gateway/class-xpayeg-gateway.php:74
-#: includes/gateway/class-xpayeg-gateway.php:1516
+#: includes/gateway/class-xpayeg-gateway.php:1552
 #: includes/gateway/class-xpayeg-method-gateway.php:68
 msgid "Pay now"
 msgstr ""
@@ -537,7 +531,7 @@ msgstr ""
 msgid "Get a reference code and pay at any Fawry point or in the app."
 msgstr ""
 
-#: includes/gateway/class-xpayeg-apple-pay-domain.php:154
+#: includes/gateway/class-xpayeg-apple-pay-domain.php:178
 msgid "XPay: that file is not an Apple Pay domain verification file. Download it again from your Apple Developer account and upload it unchanged."
 msgstr ""
 
@@ -732,107 +726,107 @@ msgstr ""
 msgid "Write redacted diagnostic logs (WooCommerce → Status → Logs, source \"xpayeg\")"
 msgstr ""
 
-#: includes/gateway/class-xpayeg-gateway.php:759
+#: includes/gateway/class-xpayeg-gateway.php:760
 msgid "XPay: no API key is saved for the selected mode, so XPay stays hidden at checkout until you connect it."
 msgstr ""
 
-#: includes/gateway/class-xpayeg-gateway.php:773
+#: includes/gateway/class-xpayeg-gateway.php:774
 msgid "XPay: the stored key for the selected mode is a LIVE key but the gateway is in Test mode. Connect the mode you selected from the connection dialog."
 msgstr ""
 
-#: includes/gateway/class-xpayeg-gateway.php:784
+#: includes/gateway/class-xpayeg-gateway.php:785
 msgid "XPay: the stored key for the selected mode is a TEST key but the gateway is in Live mode. Connect the mode you selected from the connection dialog."
 msgstr ""
 
-#: includes/gateway/class-xpayeg-gateway.php:805
+#: includes/gateway/class-xpayeg-gateway.php:806
 msgid "XPay: no publishable key is saved for the selected mode. The payment fields cannot load without it."
 msgstr ""
 
-#: includes/gateway/class-xpayeg-gateway.php:816
+#: includes/gateway/class-xpayeg-gateway.php:817
 msgid "XPay: the stored publishable key does not belong to the mode you selected. Connect this mode again to store a matching pair."
 msgstr ""
 
-#: includes/gateway/class-xpayeg-gateway.php:897
+#: includes/gateway/class-xpayeg-gateway.php:902
 msgid "XPay: the stored secret key was refused. It may have been revoked in your XPay dashboard. Connect again to store a fresh key."
 msgstr ""
 
-#: includes/gateway/class-xpayeg-gateway.php:905
+#: includes/gateway/class-xpayeg-gateway.php:910
 msgid "XPay: the stored key cannot act for your account. It looks like a publishable key, which belongs in the browser, not on the server. Connect again to store the right keys."
 msgstr ""
 
-#: includes/gateway/class-xpayeg-gateway.php:917
+#: includes/gateway/class-xpayeg-gateway.php:922
 msgid "XPay: settings saved. XPay could not be reached just now, so the connection is unconfirmed. Reload this page in a moment to check it."
 msgstr ""
 
-#: includes/gateway/class-xpayeg-gateway.php:939
+#: includes/gateway/class-xpayeg-gateway.php:944
 msgid "Checkout Sessions (write)"
 msgstr ""
 
-#: includes/gateway/class-xpayeg-gateway.php:940
+#: includes/gateway/class-xpayeg-gateway.php:945
 msgid "Refunds (write)"
 msgstr ""
 
 #. translators: %s is a comma-separated list of permission names, for example "Checkout Sessions (write), Refunds (write)".
-#: includes/gateway/class-xpayeg-gateway.php:949
+#: includes/gateway/class-xpayeg-gateway.php:954
 #, php-format
 msgid "XPay: this key is missing: %s. Connect again from the settings screen to mint a key with everything the plugin needs."
 msgstr ""
 
-#: includes/gateway/class-xpayeg-gateway.php:995
+#: includes/gateway/class-xpayeg-gateway.php:1000
 msgid "XPay connected (live mode). Your account is not activated for live payments yet, so payments stay off until XPay activates it. Test mode works fully in the meantime."
 msgstr ""
 
-#: includes/gateway/class-xpayeg-gateway.php:1001
+#: includes/gateway/class-xpayeg-gateway.php:1006
 msgid "XPay connected (test mode)."
 msgstr ""
 
-#: includes/gateway/class-xpayeg-gateway.php:1002
+#: includes/gateway/class-xpayeg-gateway.php:1007
 msgid "XPay connected (live mode)."
 msgstr ""
 
-#: includes/gateway/class-xpayeg-gateway.php:1053
+#: includes/gateway/class-xpayeg-gateway.php:1049
 msgid "XPay: keep at least one payment method on. Your payment method changes were not saved. To take XPay off the checkout entirely, turn off Enable XPay instead."
 msgstr ""
 
-#: includes/gateway/class-xpayeg-gateway.php:1243
+#: includes/gateway/class-xpayeg-gateway.php:1287
 msgid "XPay: this key cannot manage webhooks, so order confirmations are not connected. Use Connect with XPay on the settings screen to get a key that can, or allow Webhook Endpoints (write) on this key in your XPay dashboard and save again."
 msgstr ""
 
-#: includes/gateway/class-xpayeg-gateway.php:1249
+#: includes/gateway/class-xpayeg-gateway.php:1293
 msgid "XPay: webhook set up automatically. Order confirmations are connected, with nothing to paste."
 msgstr ""
 
-#: includes/gateway/class-xpayeg-gateway.php:1252
+#: includes/gateway/class-xpayeg-gateway.php:1296
 msgid "XPay: the webhook could not be set up automatically just now. Use Reconfigure webhook in the connection dialog to retry."
 msgstr ""
 
-#: includes/gateway/class-xpayeg-gateway.php:1388
-#: includes/gateway/class-xpayeg-gateway.php:1422
-#: includes/gateway/class-xpayeg-gateway.php:1460
+#: includes/gateway/class-xpayeg-gateway.php:1424
+#: includes/gateway/class-xpayeg-gateway.php:1458
+#: includes/gateway/class-xpayeg-gateway.php:1496
 msgid "The payment could not be started. Please try again. Your card has not been charged."
 msgstr ""
 
 #. translators: 1: XPay error code, 2: error message.
-#: includes/gateway/class-xpayeg-gateway.php:1392
+#: includes/gateway/class-xpayeg-gateway.php:1428
 #, php-format
 msgid "XPay could not be reached [%1$s]: %2$s"
 msgstr ""
 
 #. translators: 1: XPay error code, 2: error message.
-#: includes/gateway/class-xpayeg-gateway.php:1426
+#: includes/gateway/class-xpayeg-gateway.php:1462
 #, php-format
 msgid "XPay session creation failed [%1$s]: %2$s"
 msgstr ""
 
-#: includes/gateway/class-xpayeg-gateway.php:1511
+#: includes/gateway/class-xpayeg-gateway.php:1547
 msgid "This order has already been paid."
 msgstr ""
 
-#: includes/gateway/class-xpayeg-gateway.php:1511
+#: includes/gateway/class-xpayeg-gateway.php:1547
 msgid "View your order confirmation"
 msgstr ""
 
-#: includes/gateway/class-xpayeg-gateway.php:1576
+#: includes/gateway/class-xpayeg-gateway.php:1610
 msgid "Refund amount is required."
 msgstr ""
 
@@ -861,57 +855,57 @@ msgid "XPay payment confirmed via %1$s. Payment intent: %2$s"
 msgstr ""
 
 #. translators: 1: the amount XPay charged, 2: this order's total.
-#: includes/gateway/class-xpayeg-order-sync.php:361
+#: includes/gateway/class-xpayeg-order-sync.php:360
 #, php-format
 msgid "XPay charged %1$s but this order totals %2$s. Review the payment in your XPay dashboard, adjust the order if needed, then complete or refund it manually."
 msgstr ""
 
-#: includes/gateway/class-xpayeg-order-sync.php:382
+#: includes/gateway/class-xpayeg-order-sync.php:381
 msgid "XPay took a payment for this order after it had already been cancelled."
 msgstr ""
 
 #. translators: %s is the amount XPay charged.
-#: includes/gateway/class-xpayeg-order-sync.php:385
+#: includes/gateway/class-xpayeg-order-sync.php:384
 #, php-format
 msgid "XPay took %s for this order after it had already been cancelled."
 msgstr ""
 
-#: includes/gateway/class-xpayeg-order-sync.php:388
+#: includes/gateway/class-xpayeg-order-sync.php:387
 msgid "The order is on hold so nothing ships automatically. Either complete it, or refund the payment from this order."
 msgstr ""
 
 #. translators: 1: XPay checkout session id, 2: XPay payment intent id.
-#: includes/gateway/class-xpayeg-order-sync.php:522
+#: includes/gateway/class-xpayeg-order-sync.php:521
 #, php-format
 msgid "XPay received a SECOND payment for this order, on an outdated payment session (%1$s, payment intent %2$s). Refund the duplicate payment from your XPay dashboard."
 msgstr ""
 
 #. translators: %s is the XPay checkout session id the payment arrived on.
-#: includes/gateway/class-xpayeg-order-sync.php:547
+#: includes/gateway/class-xpayeg-order-sync.php:546
 #, php-format
 msgid "XPay received a payment for this order on an outdated payment session (%s), so the amount may not match the current total. Review the payment in your XPay dashboard, then complete or refund the order manually."
 msgstr ""
 
-#: includes/gateway/class-xpayeg-order-sync.php:637
+#: includes/gateway/class-xpayeg-order-sync.php:636
 msgid "XPay: the shopper completed checkout with a payment reference to pay later, for example a Fawry code. No money has been received yet. XPay confirms automatically when the reference is paid or fails, and this order will update on its own. Do not ship before that confirmation."
 msgstr ""
 
 #. translators: %s is XPay's reason, for example "The customer did not pay the reference before it expired".
-#: includes/gateway/class-xpayeg-order-sync.php:676
+#: includes/gateway/class-xpayeg-order-sync.php:675
 #, php-format
 msgid "Reason: %s"
 msgstr ""
 
-#: includes/gateway/class-xpayeg-order-sync.php:683
+#: includes/gateway/class-xpayeg-order-sync.php:682
 msgid "XPay: the payment reference for this order was not paid. No money was received. The order can still be paid through its payment link."
 msgstr ""
 
-#: includes/gateway/class-xpayeg-order-sync.php:731
+#: includes/gateway/class-xpayeg-order-sync.php:730
 msgid "XPay checkout session expired without payment. The order can still be paid through its payment link."
 msgstr ""
 
 #. translators: %d is the number of declined payment attempts.
-#: includes/gateway/class-xpayeg-order-sync.php:764
+#: includes/gateway/class-xpayeg-order-sync.php:763
 #, php-format
 msgid "The shopper made %d payment attempt that was declined."
 msgid_plural "The shopper made %d payment attempts that were declined."
@@ -919,13 +913,13 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: XPay failure code, 2: failure message.
-#: includes/gateway/class-xpayeg-order-sync.php:774
+#: includes/gateway/class-xpayeg-order-sync.php:773
 #, php-format
 msgid "Last decline: %1$s (%2$s)"
 msgstr ""
 
 #. translators: 1: XPay failure code (for example "insufficient_funds"), 2: failure message.
-#: includes/gateway/class-xpayeg-order-sync.php:814
+#: includes/gateway/class-xpayeg-order-sync.php:813
 #, php-format
 msgid "XPay payment attempt declined [%1$s]: %2$s The shopper can retry; the order is unchanged."
 msgstr ""
@@ -942,81 +936,65 @@ msgstr ""
 msgid "Pay for this order"
 msgstr ""
 
-#. translators: 1: amount requested, 2: amount refunded, 3: settlement amount.
-#: includes/refunds/class-xpayeg-refund-service.php:268
-#, php-format
-msgid "XPay refunded %3$s, which it reports to the customer as %2$s. You asked for %1$s. The difference is rounding between the two currencies; the settled amount is the one that moved."
-msgstr ""
-
-#. translators: 1: amount requested, 2: amount XPay reports to the customer.
-#: includes/refunds/class-xpayeg-refund-service.php:320
-#, php-format
-msgid "XPay refunded the remaining balance, which it reports to the customer as %2$s. You asked for %1$s. The difference is rounding between the two currencies."
-msgstr ""
-
 #. translators: %s is the XPay refund id.
-#: includes/refunds/class-xpayeg-refund-service.php:351
+#: includes/refunds/class-xpayeg-refund-service.php:119
 #, php-format
 msgid "XPay completed refund %s with a different amount or currency than requested. Nothing was recorded in WooCommerce. Verify the payment in your XPay dashboard."
 msgstr ""
 
 #. translators: 1: refund amount with currency, 2: XPay refund id, 3: admin-entered reason.
-#: includes/refunds/class-xpayeg-refund-service.php:363
+#: includes/refunds/class-xpayeg-refund-service.php:131
 #, php-format
 msgid "XPay refund of %1$s submitted (%2$s). Reason: %3$s"
 msgstr ""
 
 #. translators: %s is the XPay refund id.
-#: includes/refunds/class-xpayeg-refund-service.php:564
+#: includes/refunds/class-xpayeg-refund-service.php:258
 #, php-format
 msgid "XPay dashboard refund %s"
 msgstr ""
 
 #. translators: 1: XPay refund id, 2: the error WooCommerce reported.
-#: includes/refunds/class-xpayeg-refund-service.php:573
+#: includes/refunds/class-xpayeg-refund-service.php:267
 #, php-format
 msgid "XPay refunded this order from the dashboard (%1$s), but the refund could not be recorded here: %2$s. Record it manually."
 msgstr ""
 
 #. translators: 1: refund amount with currency, 2: XPay refund id.
-#: includes/refunds/class-xpayeg-refund-service.php:582
+#: includes/refunds/class-xpayeg-refund-service.php:276
 #, php-format
 msgid "XPay refund of %1$s issued from your XPay dashboard was recorded here (%2$s)."
 msgstr ""
 
 #. translators: %s is the XPay refund id.
-#: includes/refunds/class-xpayeg-refund-service.php:592
+#: includes/refunds/class-xpayeg-refund-service.php:286
 #, php-format
 msgid "XPay refunded this order from the dashboard (%s), in a currency this order is not in. Check the amount in your XPay dashboard and record the refund here manually."
 msgstr ""
 
 #. translators: 1: XPay refund id, 2: XPay failure reason (for example "expired_or_canceled_card").
-#: includes/refunds/class-xpayeg-refund-service.php:654
+#: includes/refunds/class-xpayeg-refund-service.php:343
 #, php-format
 msgid "XPay refund %1$s failed (%2$s). No money was returned to the customer. Check the refund in your XPay dashboard."
 msgstr ""
 
-#: includes/refunds/class-xpayeg-refund-service.php:681
+#: includes/refunds/class-xpayeg-refund-service.php:370
 msgid "XPay accepted the request but did not complete the refund. Check the payment in your XPay dashboard before retrying."
 msgstr ""
 
-#: includes/refunds/class-xpayeg-refund-service.php:683
+#: includes/refunds/class-xpayeg-refund-service.php:372
 msgid "XPay accepted this refund and is still processing it. Do not submit it again. Check the payment in your XPay dashboard and record the refund here once it completes."
 msgstr ""
 
-#: includes/refunds/class-xpayeg-refund-service.php:685
-msgid "This order is not in EGP, and XPay reads refund amounts as EGP, so a part-refund from here would move the wrong amount. Refund the full order instead, which works, or issue the part-refund from your XPay dashboard. A dashboard refund is recorded here automatically."
-msgstr ""
-
-#: includes/refunds/class-xpayeg-refund-service.php:687
+#: includes/refunds/class-xpayeg-refund-service.php:374
 msgid "XPay completed this refund with a different amount or currency than requested, so it was not recorded in WooCommerce. Check the payment in your XPay dashboard before doing anything else."
 msgstr ""
 
-#: includes/refunds/class-xpayeg-refund-service.php:689
+#: includes/refunds/class-xpayeg-refund-service.php:376
 msgid "Could not reach XPay to confirm this refund. It may still have gone through: check the payment in your XPay dashboard before retrying."
 msgstr ""
 
-#: includes/refunds/class-xpayeg-refund-service.php:691
+#: includes/refunds/class-xpayeg-refund-service.php:378
 msgid "XPay cannot refund this payment in its current state. Check the payment in your XPay dashboard."
 msgstr ""
 

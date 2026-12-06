@@ -68,7 +68,6 @@ Turn on **WPFunnels compatibility** in the XPay settings. Leave it off when XPay
 Check the order notes and XPay log for the reason.
 
 - ValU refunds are not supported by XPay.
-- A partial non-EGP refund needs the exchange rate saved with the payment.
 - The connected account must still have permission to create refunds.
 
 If needed, issue the refund in the XPay dashboard. Dashboard refunds are synchronized back to WooCommerce by webhook.

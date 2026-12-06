@@ -4,7 +4,7 @@ Tags: woocommerce, payments, payment gateway, egypt, valu
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -106,6 +106,11 @@ Yes. If customers return to the cart after paying and you do not use a working W
 6. The XPay panel on a WooCommerce order, for support and reconciliation.
 
 == Changelog ==
+
+= 1.2.0 =
+
+* Orders priced in a currency other than EGP can be refunded in full or in part from WooCommerce, in the order's own currency, and XPay returns the matching amount to the card at the rate the customer paid.
+* Prices in currencies that don't use two decimal places are now sent to XPay with the correct number of decimal places.
 
 = 1.1.1 =
 

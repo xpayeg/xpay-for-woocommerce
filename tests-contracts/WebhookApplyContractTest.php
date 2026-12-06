@@ -413,7 +413,44 @@ class WebhookApplyContractTest extends ContractTestCase {
 		$this->assertCount( 0, $GLOBALS['xpayeg_test_wc_refunds'], 'The plugin\'s own refund echoing back is not a new refund.' );
 	}
 
-	public function test_non_egp_mirror_uses_the_presentment_amount() {
+	/**
+	 * A dashboard refund of a USD order whose card was charged in EGP: the
+	 * refund's own amount is in USD, the order's currency, and is what gets
+	 * recorded. What went back to the card is never the order's figure.
+	 */
+	public function test_a_converted_refund_mirrors_its_price_currency_amount() {
+		$order           = $this->paidOrderWithIntent();
+		$order->currency = 'USD';
+
+		$this->applyEvent(
+			XPayEG_Event_Names::CHARGE_REFUNDED,
+			'evt_1',
+			$this->refundedCharge(
+				array(
+					array(
+						'id'                 => 're_dash_1',
+						'status'             => XPayEG_Refund_Status::SUCCEEDED,
+						'amount'             => 100,
+						'currency'           => 'USD',
+						'presentmentDetails' => array(
+							'presentmentAmount'   => 5000,
+							'presentmentCurrency' => 'EGP',
+							'exchangeRate'        => 50,
+						),
+					),
+				)
+			)
+		);
+
+		$this->assertSame( '1.00', $GLOBALS['xpayeg_test_wc_refunds'][0]['amount'] );
+	}
+
+	/**
+	 * A refund is recorded only from its own amount in the order's
+	 * currency. A nested block that happens to name the order's currency
+	 * is never read in its place.
+	 */
+	public function test_a_nested_figure_never_stands_in_for_the_refunds_own_amount() {
 		$order           = $this->paidOrderWithIntent();
 		$order->currency = 'USD';
 
@@ -436,7 +473,7 @@ class WebhookApplyContractTest extends ContractTestCase {
 			)
 		);
 
-		$this->assertSame( '1.00', $GLOBALS['xpayeg_test_wc_refunds'][0]['amount'], 'The per-refund presentment mirror is the only honest USD number.' );
+		$this->assertSame( array(), $GLOBALS['xpayeg_test_wc_refunds'] ?? array(), 'Nothing may be recorded from a nested figure.' );
 	}
 
 	public function test_unmatchable_currency_mirrors_as_a_note_only() {

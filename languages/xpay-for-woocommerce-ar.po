@@ -25,7 +25,7 @@ msgstr "استقبل المدفوعات في متجر WooCommerce الخاص ب�
 
 #. Author of the plugin
 #: xpay-for-woocommerce.php
-#: includes/admin/class-xpayeg-order-panel.php:45
+#: includes/admin/class-xpayeg-order-panel.php:44
 #: includes/gateway/class-xpayeg-gateway.php:67
 #: includes/gateway/class-xpayeg-gateway.php:108
 msgid "XPay"
@@ -69,7 +69,7 @@ msgid "Payment Methods"
 msgstr "طرق الدفع"
 
 #: includes/admin/class-xpayeg-admin-screen.php:178
-#: includes/admin/class-xpayeg-admin-screen.php:494
+#: includes/admin/class-xpayeg-admin-screen.php:499
 msgid "Settings"
 msgstr "الإعدادات"
 
@@ -106,357 +106,351 @@ msgid "This only changes the order of XPay methods. Manage all payment methods i
 msgstr "هذا يغيّر ترتيب طرق XPay فقط. أدر جميع طرق الدفع من WooCommerce ← الإعدادات ← المدفوعات."
 
 #: includes/admin/class-xpayeg-admin-screen.php:244
-#: includes/admin/class-xpayeg-admin-screen.php:568
+#: includes/admin/class-xpayeg-admin-screen.php:573
 msgid "Save changes"
 msgstr "حفظ التغييرات"
 
-#: includes/admin/class-xpayeg-admin-screen.php:290
+#: includes/admin/class-xpayeg-admin-screen.php:295
 msgid "Apple Pay needs a one-time setup before you can turn it on."
 msgstr "يحتاج Apple Pay إلى إعداد لمرة واحدة قبل أن تتمكن من تفعيله."
 
-#: includes/admin/class-xpayeg-admin-screen.php:290
+#: includes/admin/class-xpayeg-admin-screen.php:295
 msgid "Read the setup guide"
 msgstr "اقرأ دليل الإعداد"
 
-#: includes/admin/class-xpayeg-admin-screen.php:293
+#: includes/admin/class-xpayeg-admin-screen.php:298
 msgid "Apple Pay is on but hidden at checkout until setup is complete."
 msgstr "Apple Pay مفعَّل لكنه لن يظهر في صفحة الدفع حتى يكتمل الإعداد."
 
-#: includes/admin/class-xpayeg-admin-screen.php:297
+#: includes/admin/class-xpayeg-admin-screen.php:302
 msgid "XPay dashboard setup"
 msgstr "الإعداد في لوحة تحكم XPay"
 
-#: includes/admin/class-xpayeg-admin-screen.php:297
+#: includes/admin/class-xpayeg-admin-screen.php:302
 msgid "Complete"
 msgstr "مكتمل"
 
-#: includes/admin/class-xpayeg-admin-screen.php:297
+#: includes/admin/class-xpayeg-admin-screen.php:302
 msgid "Not complete"
 msgstr "غير مكتمل"
 
-#: includes/admin/class-xpayeg-admin-screen.php:298
+#: includes/admin/class-xpayeg-admin-screen.php:303
 msgid "Domain verification file"
 msgstr "ملف التحقق من النطاق"
 
-#: includes/admin/class-xpayeg-admin-screen.php:298
+#: includes/admin/class-xpayeg-admin-screen.php:303
 msgid "Found"
 msgstr "موجود"
 
-#: includes/admin/class-xpayeg-admin-screen.php:298
+#: includes/admin/class-xpayeg-admin-screen.php:303
 msgid "Not found"
 msgstr "غير موجود"
 
-#: includes/admin/class-xpayeg-admin-screen.php:302
+#: includes/admin/class-xpayeg-admin-screen.php:307
 msgid "Upload the domain verification file from your Apple Developer account. The plugin serves it at:"
 msgstr "ارفع ملف التحقق من النطاق من حساب Apple Developer الخاص بك. تعرضه الإضافة على العنوان:"
 
-#: includes/admin/class-xpayeg-admin-screen.php:307
+#: includes/admin/class-xpayeg-admin-screen.php:312
 msgid "Replace the uploaded file"
 msgstr "استبدال الملف المرفوع"
 
-#: includes/admin/class-xpayeg-admin-screen.php:307
+#: includes/admin/class-xpayeg-admin-screen.php:312
 msgid "Upload the file"
 msgstr "رفع الملف"
 
-#: includes/admin/class-xpayeg-admin-screen.php:311
+#: includes/admin/class-xpayeg-admin-screen.php:316
 msgid "Save changes to check the setup again."
 msgstr "احفظ التغييرات لفحص الإعداد مرة أخرى."
 
-#: includes/admin/class-xpayeg-admin-screen.php:329
+#: includes/admin/class-xpayeg-admin-screen.php:334
 msgid "Live mode"
 msgstr "الوضع الفعلي"
 
-#: includes/admin/class-xpayeg-admin-screen.php:329
+#: includes/admin/class-xpayeg-admin-screen.php:334
 msgid "Test mode"
 msgstr "الوضع التجريبي"
 
-#: includes/admin/class-xpayeg-admin-screen.php:331
+#: includes/admin/class-xpayeg-admin-screen.php:336
 msgid "Open XPay dashboard"
 msgstr "افتح لوحة تحكم XPay"
 
-#: includes/admin/class-xpayeg-admin-screen.php:349
+#: includes/admin/class-xpayeg-admin-screen.php:354
 msgid "Start accepting payments"
 msgstr "ابدأ بقبول المدفوعات"
 
-#: includes/admin/class-xpayeg-admin-screen.php:350
+#: includes/admin/class-xpayeg-admin-screen.php:355
 msgid "Connect your XPay account to start accepting payments. Setup is automatic, and card details never touch your server."
 msgstr "اربط حساب XPay لبدء قبول المدفوعات. يتم الإعداد تلقائيًا، ولا تمر بيانات البطاقة بخادمك أبدًا."
 
-#: includes/admin/class-xpayeg-admin-screen.php:358
+#: includes/admin/class-xpayeg-admin-screen.php:363
 msgid "Connect with XPay"
 msgstr "الاتصال بـ XPay"
 
-#: includes/admin/class-xpayeg-admin-screen.php:359
+#: includes/admin/class-xpayeg-admin-screen.php:364
 msgid "Starts in test mode. Nothing goes live until you switch it yourself."
 msgstr "يبدأ في الوضع التجريبي. لا شيء يصبح فعلياً حتى تبدّله بنفسك."
 
-#: includes/admin/class-xpayeg-admin-screen.php:363
-#: includes/admin/class-xpayeg-admin-screen.php:670
-#: includes/admin/class-xpayeg-admin-screen.php:882
+#: includes/admin/class-xpayeg-admin-screen.php:368
+#: includes/admin/class-xpayeg-admin-screen.php:675
+#: includes/admin/class-xpayeg-admin-screen.php:887
 msgid "Connecting needs your site served over HTTPS."
 msgstr "يتطلب الاتصال أن يعمل موقعك عبر HTTPS."
 
-#: includes/admin/class-xpayeg-admin-screen.php:423
+#: includes/admin/class-xpayeg-admin-screen.php:428
 msgid "Account status"
 msgstr "حالة الحساب"
 
-#: includes/admin/class-xpayeg-admin-screen.php:442
-#: includes/admin/class-xpayeg-admin-screen.php:648
+#: includes/admin/class-xpayeg-admin-screen.php:447
+#: includes/admin/class-xpayeg-admin-screen.php:653
 msgid "Account"
 msgstr "الحساب"
 
-#: includes/admin/class-xpayeg-admin-screen.php:442
-#: includes/admin/class-xpayeg-admin-screen.php:648
+#: includes/admin/class-xpayeg-admin-screen.php:447
+#: includes/admin/class-xpayeg-admin-screen.php:653
 msgid "Connected"
 msgstr "متصل"
 
-#: includes/admin/class-xpayeg-admin-screen.php:442
-#: includes/admin/class-xpayeg-admin-screen.php:648
+#: includes/admin/class-xpayeg-admin-screen.php:447
+#: includes/admin/class-xpayeg-admin-screen.php:653
 msgid "Disconnected"
 msgstr "غير متصل"
 
-#: includes/admin/class-xpayeg-admin-screen.php:443
+#: includes/admin/class-xpayeg-admin-screen.php:448
 msgid "Payments"
 msgstr "المدفوعات"
 
-#: includes/admin/class-xpayeg-admin-screen.php:443
+#: includes/admin/class-xpayeg-admin-screen.php:448
 msgid "Awaiting activation"
 msgstr "في انتظار التفعيل"
 
-#: includes/admin/class-xpayeg-admin-screen.php:443
+#: includes/admin/class-xpayeg-admin-screen.php:448
 msgid "Enabled"
 msgstr "مفعّل"
 
-#: includes/admin/class-xpayeg-admin-screen.php:443
+#: includes/admin/class-xpayeg-admin-screen.php:448
 msgid "Disabled"
 msgstr "معطّل"
 
-#: includes/admin/class-xpayeg-admin-screen.php:444
-#: includes/admin/class-xpayeg-admin-screen.php:649
+#: includes/admin/class-xpayeg-admin-screen.php:449
+#: includes/admin/class-xpayeg-admin-screen.php:654
 msgid "Webhook"
 msgstr "Webhook"
 
-#: includes/admin/class-xpayeg-admin-screen.php:444
-#: includes/admin/class-xpayeg-admin-screen.php:649
+#: includes/admin/class-xpayeg-admin-screen.php:449
+#: includes/admin/class-xpayeg-admin-screen.php:654
 msgid "Configured"
 msgstr "مُعدّ"
 
-#: includes/admin/class-xpayeg-admin-screen.php:444
-#: includes/admin/class-xpayeg-admin-screen.php:649
+#: includes/admin/class-xpayeg-admin-screen.php:449
+#: includes/admin/class-xpayeg-admin-screen.php:654
 msgid "Not configured"
 msgstr "غير مُعدّ"
 
-#: includes/admin/class-xpayeg-admin-screen.php:450
+#: includes/admin/class-xpayeg-admin-screen.php:455
 msgid "Refresh"
 msgstr "تحديث"
 
-#: includes/admin/class-xpayeg-admin-screen.php:465
+#: includes/admin/class-xpayeg-admin-screen.php:470
 msgid "Connection actions"
 msgstr "إجراءات الاتصال"
 
-#: includes/admin/class-xpayeg-admin-screen.php:467
+#: includes/admin/class-xpayeg-admin-screen.php:472
 msgid "Configure connection"
 msgstr "إعداد الاتصال"
 
-#: includes/admin/class-xpayeg-admin-screen.php:468
+#: includes/admin/class-xpayeg-admin-screen.php:473
 msgid "Refresh account details"
 msgstr "تحديث بيانات الحساب"
 
-#: includes/admin/class-xpayeg-admin-screen.php:470
+#: includes/admin/class-xpayeg-admin-screen.php:475
 msgid "Disconnect"
 msgstr "فصل"
 
-#: includes/admin/class-xpayeg-admin-screen.php:498
+#: includes/admin/class-xpayeg-admin-screen.php:503
 #: includes/gateway/class-xpayeg-gateway.php:101
 msgid "Enable XPay"
 msgstr "تفعيل XPay"
 
-#: includes/admin/class-xpayeg-admin-screen.php:498
+#: includes/admin/class-xpayeg-admin-screen.php:503
 msgid "When off, no XPay option appears at checkout."
 msgstr "عند الإيقاف، لا يظهر أي خيار XPay في صفحة إتمام الطلب."
 
-#: includes/admin/class-xpayeg-admin-screen.php:521
+#: includes/admin/class-xpayeg-admin-screen.php:526
 msgid "Enable test mode"
 msgstr "تفعيل الوضع التجريبي"
 
-#: includes/admin/class-xpayeg-admin-screen.php:522
+#: includes/admin/class-xpayeg-admin-screen.php:527
 msgid "Test mode never charges real money."
 msgstr "الوضع التجريبي لا يخصم أموالًا حقيقية أبدًا."
 
-#: includes/admin/class-xpayeg-admin-screen.php:524
+#: includes/admin/class-xpayeg-admin-screen.php:529
 msgid "Live mode cannot be enabled before you have connected a live XPay account."
 msgstr "لا يمكن تفعيل الوضع الفعلي قبل ربط حساب XPay فعلي."
 
-#: includes/admin/class-xpayeg-admin-screen.php:525
+#: includes/admin/class-xpayeg-admin-screen.php:530
 msgid "Connect your live account"
 msgstr "اربط حسابك الفعلي"
 
-#: includes/admin/class-xpayeg-admin-screen.php:528
+#: includes/admin/class-xpayeg-admin-screen.php:533
 msgid "Test mode cannot be enabled before you have connected a test XPay account."
 msgstr "لا يمكن تفعيل الوضع التجريبي قبل ربط حساب XPay تجريبي."
 
-#: includes/admin/class-xpayeg-admin-screen.php:529
+#: includes/admin/class-xpayeg-admin-screen.php:534
 msgid "Connect your test account"
 msgstr "اربط حسابك التجريبي"
 
-#: includes/admin/class-xpayeg-admin-screen.php:544
-#: includes/admin/class-xpayeg-admin-screen.php:547
+#: includes/admin/class-xpayeg-admin-screen.php:549
+#: includes/admin/class-xpayeg-admin-screen.php:552
 #: includes/gateway/class-xpayeg-gateway.php:166
 msgid "Theme"
 msgstr "المظهر"
 
-#: includes/admin/class-xpayeg-admin-screen.php:549
+#: includes/admin/class-xpayeg-admin-screen.php:554
 msgid "Automatic"
 msgstr "تلقائي"
 
-#: includes/admin/class-xpayeg-admin-screen.php:550
+#: includes/admin/class-xpayeg-admin-screen.php:555
 msgid "Light"
 msgstr "فاتح"
 
-#: includes/admin/class-xpayeg-admin-screen.php:551
+#: includes/admin/class-xpayeg-admin-screen.php:556
 msgid "Dark"
 msgstr "داكن"
 
-#: includes/admin/class-xpayeg-admin-screen.php:559
+#: includes/admin/class-xpayeg-admin-screen.php:564
 msgid "Payment fields use the branding from your XPay dashboard. Automatic matches your checkout theme."
 msgstr "تستخدم حقول الدفع إعدادات العلامة التجارية من لوحة تحكم XPay. الوضع التلقائي يطابق مظهر صفحة الدفع."
 
-#: includes/admin/class-xpayeg-admin-screen.php:562
+#: includes/admin/class-xpayeg-admin-screen.php:567
 #: includes/gateway/class-xpayeg-gateway.php:190
 msgid "Diagnostic logging"
 msgstr "التسجيل التشخيصي"
 
-#: includes/admin/class-xpayeg-admin-screen.php:562
+#: includes/admin/class-xpayeg-admin-screen.php:567
 msgid "Write redacted diagnostic logs to WooCommerce → Status → Logs (source \"xpayeg\"). Failures are always recorded either way."
 msgstr "كتابة سجلات تشخيصية منقّحة إلى WooCommerce ← الحالة ← السجلات (المصدر \"xpayeg\"). تُسجّل الأعطال دائمًا في كل الأحوال."
 
-#: includes/admin/class-xpayeg-admin-screen.php:564
+#: includes/admin/class-xpayeg-admin-screen.php:569
 msgid "WPFunnels: force the standard confirmation page"
 msgstr "WPFunnels: فرض صفحة التأكيد القياسية"
 
-#: includes/admin/class-xpayeg-admin-screen.php:564
+#: includes/admin/class-xpayeg-admin-screen.php:569
 msgid "Only relevant when the WPFunnels plugin is active. Keeps shoppers on the normal order-received page after paying, unless you run a working upsell flow."
 msgstr "مهم فقط عندما تكون إضافة WPFunnels نشطة. يُبقي المتسوقين على صفحة استلام الطلب العادية بعد الدفع، ما لم تكن لديك مسار بيع إضافي يعمل."
 
 #. translators: %s is the documentation URL.
-#: includes/admin/class-xpayeg-admin-screen.php:572
+#: includes/admin/class-xpayeg-admin-screen.php:577
 #, php-format
 msgid "Guides and troubleshooting live at <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">docs.xpay.app</a>."
 msgstr "الأدلة وحل المشكلات على <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">docs.xpay.app</a>."
 
-#: includes/admin/class-xpayeg-admin-screen.php:599
+#: includes/admin/class-xpayeg-admin-screen.php:604
 msgid "XPay account and webhooks"
 msgstr "حساب XPay ونقاط الويب هوك"
 
-#: includes/admin/class-xpayeg-admin-screen.php:602
+#: includes/admin/class-xpayeg-admin-screen.php:607
 msgid "XPay account & webhooks"
 msgstr "حساب XPay ونقاط الويب هوك"
 
-#: includes/admin/class-xpayeg-admin-screen.php:603
+#: includes/admin/class-xpayeg-admin-screen.php:608
 msgid "Close"
 msgstr "إغلاق"
 
-#: includes/admin/class-xpayeg-admin-screen.php:609
+#: includes/admin/class-xpayeg-admin-screen.php:614
 #: includes/gateway/class-xpayeg-gateway.php:125
 msgid "Live"
 msgstr "مباشر"
 
-#: includes/admin/class-xpayeg-admin-screen.php:609
+#: includes/admin/class-xpayeg-admin-screen.php:614
 #: includes/gateway/class-xpayeg-gateway.php:124
 msgid "Test"
 msgstr "اختبار"
 
-#: includes/admin/class-xpayeg-admin-screen.php:652
+#: includes/admin/class-xpayeg-admin-screen.php:657
 msgid "Connect with XPay in live mode"
 msgstr "الاتصال بـ XPay في الوضع الفعلي"
 
-#: includes/admin/class-xpayeg-admin-screen.php:652
+#: includes/admin/class-xpayeg-admin-screen.php:657
 msgid "Connect with XPay in test mode"
 msgstr "الاتصال بـ XPay في الوضع التجريبي"
 
-#: includes/admin/class-xpayeg-admin-screen.php:653
+#: includes/admin/class-xpayeg-admin-screen.php:658
 msgid "Connect your XPay account. Payment methods and order updates are set up automatically."
 msgstr "اربط حساب XPay. يتم إعداد طرق الدفع وتحديثات الطلبات تلقائيًا."
 
-#: includes/admin/class-xpayeg-admin-screen.php:658
+#: includes/admin/class-xpayeg-admin-screen.php:663
 msgid "Connect live account"
 msgstr "اتصال بالحساب الفعلي"
 
-#: includes/admin/class-xpayeg-admin-screen.php:658
+#: includes/admin/class-xpayeg-admin-screen.php:663
 msgid "Connect test account"
 msgstr "اتصال بالحساب التجريبي"
 
-#: includes/admin/class-xpayeg-admin-screen.php:665
+#: includes/admin/class-xpayeg-admin-screen.php:670
 msgid "Reconfigure webhook"
 msgstr "إعادة إعداد الويب هوك"
 
 #. translators: %s is this store's webhook URL.
-#: includes/admin/class-xpayeg-admin-screen.php:678
+#: includes/admin/class-xpayeg-admin-screen.php:683
 #, php-format
 msgid "Your webhook endpoint is set up. Events are sent to: %s."
 msgstr "نقطة الويب هوك الخاصة بك جاهزة. تُرسل الأحداث إلى: %s."
 
 #. translators: %s is this store's webhook URL.
-#: includes/admin/class-xpayeg-admin-screen.php:680
+#: includes/admin/class-xpayeg-admin-screen.php:685
 #, php-format
 msgid "Webhook events will be sent to: %s."
 msgstr "ستُرسل أحداث الويب هوك إلى: %s."
 
-#: includes/admin/class-xpayeg-admin-screen.php:816
+#: includes/admin/class-xpayeg-admin-screen.php:821
 msgid "Just reconfigured. Give it a minute before trying again."
 msgstr "تمت إعادة الإعداد للتو. انتظر دقيقة قبل المحاولة مرة أخرى."
 
-#: includes/admin/class-xpayeg-admin-screen.php:823
+#: includes/admin/class-xpayeg-admin-screen.php:828
 msgid "Save this mode's keys first."
 msgstr "احفظ مفاتيح هذا الوضع أولًا."
 
-#: includes/admin/class-xpayeg-admin-screen.php:831
+#: includes/admin/class-xpayeg-admin-screen.php:836
 msgid "Webhook reconfigured. The signing secret was stored for you."
 msgstr "تمت إعادة إعداد الويب هوك. تم حفظ سر التوقيع لك."
 
-#: includes/admin/class-xpayeg-admin-screen.php:861
+#: includes/admin/class-xpayeg-admin-screen.php:866
 msgid "The method list changed while you were editing. Reload the page and try again."
 msgstr "تغيّرت قائمة طرق الدفع أثناء التعديل. أعد تحميل الصفحة وحاول مرة أخرى."
 
-#: includes/admin/class-xpayeg-admin-screen.php:868
+#: includes/admin/class-xpayeg-admin-screen.php:873
 msgid "Display order saved."
 msgstr "تم حفظ ترتيب العرض."
 
-#: includes/admin/class-xpayeg-admin-screen.php:889
+#: includes/admin/class-xpayeg-admin-screen.php:894
 msgid "The connection could not be started. Check that your store can reach XPay and try again."
 msgstr "تعذّر بدء الاتصال. تأكد من أن متجرك يمكنه الوصول إلى XPay ثم حاول مرة أخرى."
 
-#. translators: 1: the order's currency code, e.g. USD. 2: the currency XPay settles in, e.g. EGP.
-#: includes/admin/class-xpayeg-order-panel.php:85
-#, php-format
-msgid "This order is priced in %1$s and XPay settles in %2$s. You can refund it in full from here. For part of it, use your XPay dashboard: the refund is recorded on this order automatically, usually within a minute."
-msgstr "هذا الطلب مسعَّر بعملة %1$s بينما يسوّي XPay بعملة %2$s. يمكنك استرداده بالكامل من هنا. أما الاسترداد الجزئي فمن لوحة تحكم XPay، ويُسجَّل على هذا الطلب تلقائيًا خلال دقيقة عادةً."
-
-#: includes/admin/class-xpayeg-order-panel.php:105
+#: includes/admin/class-xpayeg-order-panel.php:64
 msgid "This order was not paid with XPay."
 msgstr "لم يتم دفع هذا الطلب عبر XPay."
 
-#: includes/admin/class-xpayeg-order-panel.php:116
+#: includes/admin/class-xpayeg-order-panel.php:75
 msgid "Session:"
 msgstr "الجلسة:"
 
-#: includes/admin/class-xpayeg-order-panel.php:117
+#: includes/admin/class-xpayeg-order-panel.php:76
 msgid "Payment intent:"
 msgstr "نية الدفع:"
 
-#: includes/admin/class-xpayeg-order-panel.php:118
+#: includes/admin/class-xpayeg-order-panel.php:77
 msgid "Customer:"
 msgstr "العميل:"
 
 #. translators: %d is how many payment attempts were made for this order.
-#: includes/admin/class-xpayeg-order-panel.php:120
+#: includes/admin/class-xpayeg-order-panel.php:79
 #, php-format
 msgid "Attempts: %d"
 msgstr "المحاولات: %d"
 
-#: includes/blocks/class-xpayeg-blocks-support.php:159
+#: includes/blocks/class-xpayeg-blocks-support.php:216
 #: includes/gateway/class-xpayeg-gateway.php:74
-#: includes/gateway/class-xpayeg-gateway.php:1516
+#: includes/gateway/class-xpayeg-gateway.php:1552
 #: includes/gateway/class-xpayeg-method-gateway.php:68
 msgid "Pay now"
 msgstr "ادفع الآن"
@@ -531,7 +525,7 @@ msgstr "قسّم مبلغك إلى أقساط مع ڤاليو."
 msgid "Get a reference code and pay at any Fawry point or in the app."
 msgstr "احصل على كود مرجعي وادفع في أي منفذ فوري أو من التطبيق."
 
-#: includes/gateway/class-xpayeg-apple-pay-domain.php:154
+#: includes/gateway/class-xpayeg-apple-pay-domain.php:178
 msgid "XPay: that file is not an Apple Pay domain verification file. Download it again from your Apple Developer account and upload it unchanged."
 msgstr "XPay: هذا الملف ليس ملف التحقق من النطاق الخاص بـ Apple Pay. نزّله مرة أخرى من حساب Apple Developer الخاص بك وارفعه كما هو دون تعديل."
 
@@ -726,107 +720,107 @@ msgstr "تعيد WPFunnels توجيه صفحة ما بعد الدفع إلى م�
 msgid "Write redacted diagnostic logs (WooCommerce → Status → Logs, source \"xpayeg\")"
 msgstr "كتابة سجلات تشخيصية بعد إخفاء البيانات الحساسة (WooCommerce ← الحالة ← السجلات، المصدر \"xpayeg\")"
 
-#: includes/gateway/class-xpayeg-gateway.php:759
+#: includes/gateway/class-xpayeg-gateway.php:760
 msgid "XPay: no API key is saved for the selected mode, so XPay stays hidden at checkout until you connect it."
 msgstr "XPay: لا يوجد مفتاح API محفوظ للوضع المحدد، لذلك يبقى XPay مخفياً في صفحة الدفع حتى تربطه."
 
-#: includes/gateway/class-xpayeg-gateway.php:773
+#: includes/gateway/class-xpayeg-gateway.php:774
 msgid "XPay: the stored key for the selected mode is a LIVE key but the gateway is in Test mode. Connect the mode you selected from the connection dialog."
 msgstr "XPay: المفتاح المحفوظ للوضع المحدد مفتاح فعلي بينما البوابة في الوضع التجريبي. اربط الوضع الذي اخترته من نافذة الاتصال."
 
-#: includes/gateway/class-xpayeg-gateway.php:784
+#: includes/gateway/class-xpayeg-gateway.php:785
 msgid "XPay: the stored key for the selected mode is a TEST key but the gateway is in Live mode. Connect the mode you selected from the connection dialog."
 msgstr "XPay: المفتاح المحفوظ للوضع المحدد مفتاح تجريبي بينما البوابة في الوضع الفعلي. اربط الوضع الذي اخترته من نافذة الاتصال."
 
-#: includes/gateway/class-xpayeg-gateway.php:805
+#: includes/gateway/class-xpayeg-gateway.php:806
 msgid "XPay: no publishable key is saved for the selected mode. The payment fields cannot load without it."
 msgstr "XPay: لا يوجد مفتاح قابل للنشر محفوظ للوضع المحدد. لا يمكن تحميل حقول الدفع بدونه."
 
-#: includes/gateway/class-xpayeg-gateway.php:816
+#: includes/gateway/class-xpayeg-gateway.php:817
 msgid "XPay: the stored publishable key does not belong to the mode you selected. Connect this mode again to store a matching pair."
 msgstr "XPay: المفتاح القابل للنشر المحفوظ لا ينتمي إلى الوضع الذي اخترته. اربط هذا الوضع مرة أخرى لحفظ زوج متطابق."
 
-#: includes/gateway/class-xpayeg-gateway.php:897
+#: includes/gateway/class-xpayeg-gateway.php:902
 msgid "XPay: the stored secret key was refused. It may have been revoked in your XPay dashboard. Connect again to store a fresh key."
 msgstr "XPay: رُفض المفتاح السري المحفوظ. ربما أُلغي من لوحة تحكم XPay. اربط مرة أخرى لحفظ مفتاح جديد."
 
-#: includes/gateway/class-xpayeg-gateway.php:905
+#: includes/gateway/class-xpayeg-gateway.php:910
 msgid "XPay: the stored key cannot act for your account. It looks like a publishable key, which belongs in the browser, not on the server. Connect again to store the right keys."
 msgstr "XPay: المفتاح المحفوظ لا يستطيع التصرف باسم حسابك. يبدو أنه مفتاح قابل للنشر، ومكانه المتصفح لا الخادم. اربط مرة أخرى لحفظ المفاتيح الصحيحة."
 
-#: includes/gateway/class-xpayeg-gateway.php:917
+#: includes/gateway/class-xpayeg-gateway.php:922
 msgid "XPay: settings saved. XPay could not be reached just now, so the connection is unconfirmed. Reload this page in a moment to check it."
 msgstr "XPay: تم حفظ الإعدادات. تعذّر الوصول إلى XPay الآن، فالاتصال غير مؤكد. أعد تحميل هذه الصفحة بعد قليل للتحقق."
 
-#: includes/gateway/class-xpayeg-gateway.php:939
+#: includes/gateway/class-xpayeg-gateway.php:944
 msgid "Checkout Sessions (write)"
 msgstr "جلسات الدفع (كتابة)"
 
-#: includes/gateway/class-xpayeg-gateway.php:940
+#: includes/gateway/class-xpayeg-gateway.php:945
 msgid "Refunds (write)"
 msgstr "الاستردادات (كتابة)"
 
 #. translators: %s is a comma-separated list of permission names, for example "Checkout Sessions (write), Refunds (write)".
-#: includes/gateway/class-xpayeg-gateway.php:949
+#: includes/gateway/class-xpayeg-gateway.php:954
 #, php-format
 msgid "XPay: this key is missing: %s. Connect again from the settings screen to mint a key with everything the plugin needs."
 msgstr "XPay: هذا المفتاح ينقصه: %s. اربط مرة أخرى من شاشة الإعدادات لإصدار مفتاح يحمل كل ما تحتاجه الإضافة."
 
-#: includes/gateway/class-xpayeg-gateway.php:995
+#: includes/gateway/class-xpayeg-gateway.php:1000
 msgid "XPay connected (live mode). Your account is not activated for live payments yet, so payments stay off until XPay activates it. Test mode works fully in the meantime."
 msgstr "تم توصيل XPay (الوضع الفعلي). حسابك غير مفعَّل للمدفوعات الفعلية بعد، فستظل المدفوعات متوقفة حتى يفعّله XPay. الوضع التجريبي يعمل بالكامل في الوقت الحالي."
 
-#: includes/gateway/class-xpayeg-gateway.php:1001
+#: includes/gateway/class-xpayeg-gateway.php:1006
 msgid "XPay connected (test mode)."
 msgstr "تم الاتصال بـ XPay (وضع الاختبار)."
 
-#: includes/gateway/class-xpayeg-gateway.php:1002
+#: includes/gateway/class-xpayeg-gateway.php:1007
 msgid "XPay connected (live mode)."
 msgstr "تم الاتصال بـ XPay (الوضع المباشر)."
 
-#: includes/gateway/class-xpayeg-gateway.php:1053
+#: includes/gateway/class-xpayeg-gateway.php:1049
 msgid "XPay: keep at least one payment method on. Your payment method changes were not saved. To take XPay off the checkout entirely, turn off Enable XPay instead."
 msgstr "XPay: أبقِ طريقة دفع واحدة على الأقل مفعّلة. لم تُحفظ تغييرات طرق الدفع. لإزالة XPay من صفحة إتمام الشراء بالكامل، أوقف تفعيل XPay بدلًا من ذلك."
 
-#: includes/gateway/class-xpayeg-gateway.php:1243
+#: includes/gateway/class-xpayeg-gateway.php:1287
 msgid "XPay: this key cannot manage webhooks, so order confirmations are not connected. Use Connect with XPay on the settings screen to get a key that can, or allow Webhook Endpoints (write) on this key in your XPay dashboard and save again."
 msgstr "XPay: هذا المفتاح لا يستطيع إدارة الويب هوك، لذلك تأكيدات الطلبات غير متصلة. استخدم الاتصال بـ XPay من شاشة الإعدادات للحصول على مفتاح يستطيع ذلك، أو اسمح بنقاط الويب هوك (كتابة) لهذا المفتاح من لوحة تحكم XPay ثم احفظ مرة أخرى."
 
-#: includes/gateway/class-xpayeg-gateway.php:1249
+#: includes/gateway/class-xpayeg-gateway.php:1293
 msgid "XPay: webhook set up automatically. Order confirmations are connected, with nothing to paste."
 msgstr "XPay: تم إعداد الويب هوك تلقائيًا. تأكيدات الطلبات متصلة الآن، دون الحاجة إلى لصق أي شيء."
 
-#: includes/gateway/class-xpayeg-gateway.php:1252
+#: includes/gateway/class-xpayeg-gateway.php:1296
 msgid "XPay: the webhook could not be set up automatically just now. Use Reconfigure webhook in the connection dialog to retry."
 msgstr "XPay: تعذّر تجهيز الويب هوك تلقائياً الآن. استخدم زر إعادة تجهيز الويب هوك في نافذة الاتصال للمحاولة مرة أخرى."
 
-#: includes/gateway/class-xpayeg-gateway.php:1388
-#: includes/gateway/class-xpayeg-gateway.php:1422
-#: includes/gateway/class-xpayeg-gateway.php:1460
+#: includes/gateway/class-xpayeg-gateway.php:1424
+#: includes/gateway/class-xpayeg-gateway.php:1458
+#: includes/gateway/class-xpayeg-gateway.php:1496
 msgid "The payment could not be started. Please try again. Your card has not been charged."
 msgstr "تعذّر بدء عملية الدفع. من فضلك حاول مرة أخرى — لم يتم الخصم من بطاقتك."
 
 #. translators: 1: XPay error code, 2: error message.
-#: includes/gateway/class-xpayeg-gateway.php:1392
+#: includes/gateway/class-xpayeg-gateway.php:1428
 #, php-format
 msgid "XPay could not be reached [%1$s]: %2$s"
 msgstr "تعذّر الوصول إلى XPay [%1$s]: %2$s"
 
 #. translators: 1: XPay error code, 2: error message.
-#: includes/gateway/class-xpayeg-gateway.php:1426
+#: includes/gateway/class-xpayeg-gateway.php:1462
 #, php-format
 msgid "XPay session creation failed [%1$s]: %2$s"
 msgstr "فشل إنشاء جلسة XPay ‏[%1$s]: %2$s"
 
-#: includes/gateway/class-xpayeg-gateway.php:1511
+#: includes/gateway/class-xpayeg-gateway.php:1547
 msgid "This order has already been paid."
 msgstr "هذا الطلب مدفوع بالفعل."
 
-#: includes/gateway/class-xpayeg-gateway.php:1511
+#: includes/gateway/class-xpayeg-gateway.php:1547
 msgid "View your order confirmation"
 msgstr "عرض تأكيد طلبك"
 
-#: includes/gateway/class-xpayeg-gateway.php:1576
+#: includes/gateway/class-xpayeg-gateway.php:1610
 msgid "Refund amount is required."
 msgstr "مبلغ الاسترداد مطلوب."
 
@@ -855,57 +849,57 @@ msgid "XPay payment confirmed via %1$s. Payment intent: %2$s"
 msgstr "تم تأكيد دفعة XPay عبر %1$s. نية الدفع: %2$s"
 
 #. translators: 1: the amount XPay charged, 2: this order's total.
-#: includes/gateway/class-xpayeg-order-sync.php:361
+#: includes/gateway/class-xpayeg-order-sync.php:360
 #, php-format
 msgid "XPay charged %1$s but this order totals %2$s. Review the payment in your XPay dashboard, adjust the order if needed, then complete or refund it manually."
 msgstr "خصم XPay مبلغ %1$s بينما إجمالي هذا الطلب %2$s. راجع الدفعة في لوحة تحكم XPay، وعدّل الطلب إذا لزم، ثم أكمله أو استرد المبلغ يدويًا."
 
-#: includes/gateway/class-xpayeg-order-sync.php:382
+#: includes/gateway/class-xpayeg-order-sync.php:381
 msgid "XPay took a payment for this order after it had already been cancelled."
 msgstr "استقبل XPay دفعة لهذا الطلب بعد أن كان قد أُلغي بالفعل."
 
 #. translators: %s is the amount XPay charged.
-#: includes/gateway/class-xpayeg-order-sync.php:385
+#: includes/gateway/class-xpayeg-order-sync.php:384
 #, php-format
 msgid "XPay took %s for this order after it had already been cancelled."
 msgstr "استقبل XPay مبلغ %s لهذا الطلب بعد أن كان قد أُلغي بالفعل."
 
-#: includes/gateway/class-xpayeg-order-sync.php:388
+#: includes/gateway/class-xpayeg-order-sync.php:387
 msgid "The order is on hold so nothing ships automatically. Either complete it, or refund the payment from this order."
 msgstr "الطلب قيد الانتظار فلا يُشحن شيء تلقائيًا. إما أن تكمله، أو تسترد الدفعة من هذا الطلب."
 
 #. translators: 1: XPay checkout session id, 2: XPay payment intent id.
-#: includes/gateway/class-xpayeg-order-sync.php:522
+#: includes/gateway/class-xpayeg-order-sync.php:521
 #, php-format
 msgid "XPay received a SECOND payment for this order, on an outdated payment session (%1$s, payment intent %2$s). Refund the duplicate payment from your XPay dashboard."
 msgstr "استلمت XPay دفعة ثانية لهذا الطلب على جلسة دفع قديمة (%1$s، نية الدفع %2$s). استرد الدفعة المكررة من لوحة تحكم XPay الخاصة بك."
 
 #. translators: %s is the XPay checkout session id the payment arrived on.
-#: includes/gateway/class-xpayeg-order-sync.php:547
+#: includes/gateway/class-xpayeg-order-sync.php:546
 #, php-format
 msgid "XPay received a payment for this order on an outdated payment session (%s), so the amount may not match the current total. Review the payment in your XPay dashboard, then complete or refund the order manually."
 msgstr "استلمت XPay دفعة لهذا الطلب على جلسة دفع قديمة (%s)، لذا قد لا يطابق المبلغ الإجمالي الحالي. راجع عملية الدفع في لوحة تحكم XPay، ثم أكمل الطلب أو استرد المبلغ يدويًا."
 
-#: includes/gateway/class-xpayeg-order-sync.php:637
+#: includes/gateway/class-xpayeg-order-sync.php:636
 msgid "XPay: the shopper completed checkout with a payment reference to pay later, for example a Fawry code. No money has been received yet. XPay confirms automatically when the reference is paid or fails, and this order will update on its own. Do not ship before that confirmation."
 msgstr "XPay: أكمل المتسوق الطلب بكود دفع يُسدَّد لاحقًا، مثل كود فوري. لم يُستلم أي مبلغ بعد. يؤكد XPay تلقائيًا عند سداد الكود أو فشله، وسيتحدّث هذا الطلب من تلقاء نفسه. لا تشحن قبل هذا التأكيد."
 
 #. translators: %s is XPay's reason, for example "The customer did not pay the reference before it expired".
-#: includes/gateway/class-xpayeg-order-sync.php:676
+#: includes/gateway/class-xpayeg-order-sync.php:675
 #, php-format
 msgid "Reason: %s"
 msgstr "السبب: %s"
 
-#: includes/gateway/class-xpayeg-order-sync.php:683
+#: includes/gateway/class-xpayeg-order-sync.php:682
 msgid "XPay: the payment reference for this order was not paid. No money was received. The order can still be paid through its payment link."
 msgstr "XPay: لم يُسدَّد كود الدفع الخاص بهذا الطلب. لم يُستلم أي مبلغ. لا يزال بالإمكان دفع الطلب عبر رابط الدفع الخاص به."
 
-#: includes/gateway/class-xpayeg-order-sync.php:731
+#: includes/gateway/class-xpayeg-order-sync.php:730
 msgid "XPay checkout session expired without payment. The order can still be paid through its payment link."
 msgstr "انتهت صلاحية جلسة الدفع في XPay دون سداد. لا يزال بالإمكان دفع الطلب عبر رابط الدفع الخاص به."
 
 #. translators: %d is the number of declined payment attempts.
-#: includes/gateway/class-xpayeg-order-sync.php:764
+#: includes/gateway/class-xpayeg-order-sync.php:763
 #, php-format
 msgid "The shopper made %d payment attempt that was declined."
 msgid_plural "The shopper made %d payment attempts that were declined."
@@ -917,13 +911,13 @@ msgstr[4] "قام المتسوق بـ %d محاولة دفع ورُفضت."
 msgstr[5] "قام المتسوق بـ %d محاولة دفع ورُفضت."
 
 #. translators: 1: XPay failure code, 2: failure message.
-#: includes/gateway/class-xpayeg-order-sync.php:774
+#: includes/gateway/class-xpayeg-order-sync.php:773
 #, php-format
 msgid "Last decline: %1$s (%2$s)"
 msgstr "آخر رفض: %1$s (%2$s)"
 
 #. translators: 1: XPay failure code (for example "insufficient_funds"), 2: failure message.
-#: includes/gateway/class-xpayeg-order-sync.php:814
+#: includes/gateway/class-xpayeg-order-sync.php:813
 #, php-format
 msgid "XPay payment attempt declined [%1$s]: %2$s The shopper can retry; the order is unchanged."
 msgstr "رُفضت محاولة دفع عبر XPay [%1$s]: %2$s يمكن للمتسوق إعادة المحاولة، والطلب لم يتغير."
@@ -940,81 +934,65 @@ msgstr "ما زال دفعك قيد التأكيد. عادةً أقل من دق�
 msgid "Pay for this order"
 msgstr "ادفع لهذا الطلب"
 
-#. translators: 1: amount requested, 2: amount refunded, 3: settlement amount.
-#: includes/refunds/class-xpayeg-refund-service.php:268
-#, php-format
-msgid "XPay refunded %3$s, which it reports to the customer as %2$s. You asked for %1$s. The difference is rounding between the two currencies; the settled amount is the one that moved."
-msgstr "استرد XPay مبلغ %3$s، ويعرضه للعميل كـ %2$s. أنت طلبت %1$s. الفرق تقريب بين العملتين، والمبلغ المُسوّى هو ما تحرك فعليًا."
-
-#. translators: 1: amount requested, 2: amount XPay reports to the customer.
-#: includes/refunds/class-xpayeg-refund-service.php:320
-#, php-format
-msgid "XPay refunded the remaining balance, which it reports to the customer as %2$s. You asked for %1$s. The difference is rounding between the two currencies."
-msgstr "استرد XPay الرصيد المتبقي، ويعرضه للعميل كـ %2$s. أنت طلبت %1$s. الفرق تقريب بين العملتين."
-
 #. translators: %s is the XPay refund id.
-#: includes/refunds/class-xpayeg-refund-service.php:351
+#: includes/refunds/class-xpayeg-refund-service.php:119
 #, php-format
 msgid "XPay completed refund %s with a different amount or currency than requested. Nothing was recorded in WooCommerce. Verify the payment in your XPay dashboard."
 msgstr "أكملت XPay عملية الاسترداد %s بمبلغ أو عملة مختلفة عن المطلوب. لم يُسجَّل أي شيء في WooCommerce. تحقق من عملية الدفع في لوحة تحكم XPay الخاصة بك."
 
 #. translators: 1: refund amount with currency, 2: XPay refund id, 3: admin-entered reason.
-#: includes/refunds/class-xpayeg-refund-service.php:363
+#: includes/refunds/class-xpayeg-refund-service.php:131
 #, php-format
 msgid "XPay refund of %1$s submitted (%2$s). Reason: %3$s"
 msgstr "تم إرسال استرداد XPay بمبلغ %1$s ‏(%2$s). السبب: %3$s"
 
 #. translators: %s is the XPay refund id.
-#: includes/refunds/class-xpayeg-refund-service.php:564
+#: includes/refunds/class-xpayeg-refund-service.php:258
 #, php-format
 msgid "XPay dashboard refund %s"
 msgstr "استرداد من لوحة تحكم XPay %s"
 
 #. translators: 1: XPay refund id, 2: the error WooCommerce reported.
-#: includes/refunds/class-xpayeg-refund-service.php:573
+#: includes/refunds/class-xpayeg-refund-service.php:267
 #, php-format
 msgid "XPay refunded this order from the dashboard (%1$s), but the refund could not be recorded here: %2$s. Record it manually."
 msgstr "استردت XPay مبلغ هذا الطلب من لوحة التحكم (%1$s)، لكن تعذّر تسجيل الاسترداد هنا: %2$s. سجّله يدويًا."
 
 #. translators: 1: refund amount with currency, 2: XPay refund id.
-#: includes/refunds/class-xpayeg-refund-service.php:582
+#: includes/refunds/class-xpayeg-refund-service.php:276
 #, php-format
 msgid "XPay refund of %1$s issued from your XPay dashboard was recorded here (%2$s)."
 msgstr "تم هنا تسجيل استرداد XPay بمبلغ %1$s الصادر من لوحة تحكم XPay الخاصة بك (%2$s)."
 
 #. translators: %s is the XPay refund id.
-#: includes/refunds/class-xpayeg-refund-service.php:592
+#: includes/refunds/class-xpayeg-refund-service.php:286
 #, php-format
 msgid "XPay refunded this order from the dashboard (%s), in a currency this order is not in. Check the amount in your XPay dashboard and record the refund here manually."
 msgstr "استردت XPay مبلغ هذا الطلب من لوحة التحكم (%s) بعملة تختلف عن عملة الطلب. تحقق من المبلغ في لوحة تحكم XPay وسجّل الاسترداد هنا يدويًا."
 
 #. translators: 1: XPay refund id, 2: XPay failure reason (for example "expired_or_canceled_card").
-#: includes/refunds/class-xpayeg-refund-service.php:654
+#: includes/refunds/class-xpayeg-refund-service.php:343
 #, php-format
 msgid "XPay refund %1$s failed (%2$s). No money was returned to the customer. Check the refund in your XPay dashboard."
 msgstr "فشل استرداد XPay %1$s (%2$s). لم يُرَدّ أي مبلغ إلى العميل. تحقق من الاسترداد في لوحة تحكم XPay الخاصة بك."
 
-#: includes/refunds/class-xpayeg-refund-service.php:681
+#: includes/refunds/class-xpayeg-refund-service.php:370
 msgid "XPay accepted the request but did not complete the refund. Check the payment in your XPay dashboard before retrying."
 msgstr "قبل XPay الطلب لكنه لم يُكمل الاسترداد. تحقق من الدفعة في لوحة تحكم XPay قبل إعادة المحاولة."
 
-#: includes/refunds/class-xpayeg-refund-service.php:683
+#: includes/refunds/class-xpayeg-refund-service.php:372
 msgid "XPay accepted this refund and is still processing it. Do not submit it again. Check the payment in your XPay dashboard and record the refund here once it completes."
 msgstr "قبل XPay هذا الاسترداد وما زال يعالجه. لا ترسله مرة أخرى — تحقق من الدفعة في لوحة تحكم XPay وسجّل الاسترداد هنا بعد اكتماله."
 
-#: includes/refunds/class-xpayeg-refund-service.php:685
-msgid "This order is not in EGP, and XPay reads refund amounts as EGP, so a part-refund from here would move the wrong amount. Refund the full order instead, which works, or issue the part-refund from your XPay dashboard. A dashboard refund is recorded here automatically."
-msgstr "هذا الطلب ليس بالجنيه المصري، وXPay يقرأ مبالغ الاسترداد بالجنيه المصري، فالاسترداد الجزئي من هنا سيحرّك مبلغًا خاطئًا. استرد الطلب بالكامل من هنا، وهذا يعمل، أو نفّذ الاسترداد الجزئي من لوحة تحكم XPay. يُسجَّل استرداد اللوحة هنا تلقائيًا."
-
-#: includes/refunds/class-xpayeg-refund-service.php:687
+#: includes/refunds/class-xpayeg-refund-service.php:374
 msgid "XPay completed this refund with a different amount or currency than requested, so it was not recorded in WooCommerce. Check the payment in your XPay dashboard before doing anything else."
 msgstr "أكملت XPay هذا الاسترداد بمبلغ أو عملة مختلفة عن المطلوب، لذلك لم يُسجَّل في WooCommerce. تحقق من عملية الدفع في لوحة تحكم XPay قبل أي خطوة أخرى."
 
-#: includes/refunds/class-xpayeg-refund-service.php:689
+#: includes/refunds/class-xpayeg-refund-service.php:376
 msgid "Could not reach XPay to confirm this refund. It may still have gone through: check the payment in your XPay dashboard before retrying."
 msgstr "تعذّر الوصول إلى XPay لتأكيد هذا الاسترداد. قد يكون قد تم بالفعل: تحقق من عملية الدفع في لوحة تحكم XPay قبل إعادة المحاولة."
 
-#: includes/refunds/class-xpayeg-refund-service.php:691
+#: includes/refunds/class-xpayeg-refund-service.php:378
 msgid "XPay cannot refund this payment in its current state. Check the payment in your XPay dashboard."
 msgstr "لا يمكن لـ XPay استرداد هذه الدفعة في حالتها الحالية. تحقق من الدفعة في لوحة تحكم XPay."
 

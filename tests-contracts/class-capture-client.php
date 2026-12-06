@@ -133,9 +133,6 @@ class XPayEG_Capture_Client extends XPayEG_Api_Client {
 	/** @var array Overrides merged into every refund object this client returns. */
 	public $refund = array();
 
-	/** What the platform settles when a refund states no amount of its own. */
-	const BARE_REFUND_SETTLED = 1406500;
-
 	/** @var XPayEG_Api_Exception|null Thrown on the next create_refund (once). */
 	public $refund_failure = null;
 
@@ -154,14 +151,11 @@ class XPayEG_Capture_Client extends XPayEG_Api_Client {
 		return array_merge(
 			array(
 				'id'     => 're_test_contract_' . count( $this->refunds ),
-				'status' => XPayEG_Refund_Status::SUCCEEDED,
-				// A request that states no amount is answered with the full
-				// remaining balance the platform worked out for itself, so
-				// there is nothing here to echo. Verified against the live
-				// test API: a bare request on a charge with 10900 left came
-				// back with exactly 10900. Tests that care about the figure
-				// set it through $this->refund.
-				'amount' => isset( $body['amount'] ) ? $body['amount'] : self::BARE_REFUND_SETTLED,
+				'status'   => XPayEG_Refund_Status::SUCCEEDED,
+				// The platform answers in the payment's price currency. The
+				// default orders are EGP; a test for another currency states
+				// its own through $this->refund.
+				'amount'   => isset( $body['amount'] ) ? $body['amount'] : null,
 				'currency' => 'EGP',
 			),
 			$this->refund

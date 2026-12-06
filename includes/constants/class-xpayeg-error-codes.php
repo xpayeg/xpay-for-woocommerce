@@ -33,7 +33,6 @@ final class XPayEG_Error_Codes {
 	const AMOUNT_ABOVE_LINE_CEILING   = 'amount_above_line_ceiling';
 	const REFUND_REJECTED             = 'refund_rejected';
 	const REFUND_PENDING              = 'refund_pending';
-	const REFUND_CURRENCY_UNSUPPORTED = 'refund_currency_unsupported';
 	const REFUND_RESULT_MISMATCH      = 'refund_result_mismatch';
 	const ORDER_LOCK_BUSY             = 'order_lock_busy';
 	const ORDER_MISMATCH              = 'order_session_mismatch';

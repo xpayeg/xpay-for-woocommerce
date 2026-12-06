@@ -37,6 +37,8 @@ function xpayeg_uninstall_site() {
 		'xpayeg_account_methods_live',
 		'xpayeg_account_wallets_test',
 		'xpayeg_account_wallets_live',
+		'xpayeg_account_refused_currencies_test',
+		'xpayeg_account_refused_currencies_live',
 		'xpayeg_apple_pay_domain_file',
 		'xpayeg_apple_pay_domain_check',
 		'xpayeg_account_checked_at_test',

@@ -71,22 +71,91 @@ class OrderSyncContractTest extends ContractTestCase {
 		$this->assertTrue( $order->paid, 'Shape gaps fail open; only present-but-different values may block.' );
 	}
 
-	public function test_presentment_details_win_over_top_level_amount() {
-		$order   = $this->makeOrder( 14, array( 'total' => '290.00' ) );
+	/**
+	 * Priced in USD, charged in EGP: the session's own figures are the
+	 * order's price and the payment completes the order.
+	 */
+	public function test_a_converted_payment_is_checked_in_the_order_currency() {
+		$order   = $this->makeOrder(
+			14,
+			array(
+				'total'    => '12.00',
+				'currency' => 'USD',
+			)
+		);
 		$session = $this->paidSession(
 			array(
-				'amountSubtotal'     => 999999,
+				'amountSubtotal'     => 1200,
 				'currency'           => 'USD',
 				'presentmentDetails' => array(
-					'amountSubtotal' => 29000,
-					'currency'       => 'EGP',
+					'presentmentAmount'   => 60000,
+					'presentmentCurrency' => 'EGP',
+					'exchangeRate'        => 50,
 				),
 			)
 		);
 
 		XPayEG_Order_Sync::mark_paid( $order, $session, 'webhook' );
 
-		$this->assertTrue( $order->paid, 'presentmentDetails is the shopper-currency mirror and takes precedence.' );
+		$this->assertTrue( $order->paid, 'The session is priced in the order currency; the EGP charge is not the order figure.' );
+	}
+
+	/**
+	 * The charged amount is never read as the order's: a session whose own
+	 * price disagrees with the order is held, whatever the card was charged.
+	 */
+	public function test_the_charged_amount_cannot_stand_in_for_the_price() {
+		$order   = $this->makeOrder(
+			14,
+			array(
+				'total'    => '12.00',
+				'currency' => 'USD',
+			)
+		);
+		$session = $this->paidSession(
+			array(
+				'amountSubtotal'     => 999,
+				'currency'           => 'USD',
+				'presentmentDetails' => array(
+					'presentmentAmount'   => 1200,
+					'presentmentCurrency' => 'USD',
+					'exchangeRate'        => 1,
+				),
+			)
+		);
+
+		XPayEG_Order_Sync::mark_paid( $order, $session, 'webhook' );
+
+		$this->assertFalse( $order->paid, 'A price that disagrees with the order must hold it.' );
+	}
+
+	/**
+	 * Nothing inside presentmentDetails is ever read as the order's figure,
+	 * whatever it is keyed as. A session priced in EGP does not pay a USD
+	 * order because a nested block happens to say USD.
+	 */
+	public function test_a_nested_figure_never_stands_in_for_the_sessions_own_price() {
+		$order   = $this->makeOrder(
+			14,
+			array(
+				'total'    => '12.00',
+				'currency' => 'USD',
+			)
+		);
+		$session = $this->paidSession(
+			array(
+				'amountSubtotal'     => 60000,
+				'currency'           => 'EGP',
+				'presentmentDetails' => array(
+					'amountSubtotal' => 1200,
+					'currency'       => 'USD',
+				),
+			)
+		);
+
+		XPayEG_Order_Sync::mark_paid( $order, $session, 'webhook' );
+
+		$this->assertFalse( $order->paid, 'A session priced in EGP must hold a USD order.' );
 	}
 
 	/**

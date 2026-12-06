@@ -53,7 +53,6 @@ final class XPayEG_Plugin {
 		require_once $dir . 'api/class-xpayeg-api-exception.php';
 		require_once $dir . 'api/class-xpayeg-signature.php';
 		require_once $dir . 'api/class-xpayeg-money.php';
-		require_once $dir . 'api/class-xpayeg-fx.php';
 		require_once $dir . 'api/class-xpayeg-api-client.php';
 
 		// Domain services.
@@ -63,7 +62,6 @@ final class XPayEG_Plugin {
 		require_once $dir . 'gateway/class-xpayeg-gateway-order.php';
 		require_once $dir . 'gateway/class-xpayeg-order-sync.php';
 		require_once $dir . 'gateway/class-xpayeg-apple-pay-domain.php';
-		require_once $dir . 'refunds/class-xpayeg-refundable.php';
 		require_once $dir . 'refunds/class-xpayeg-refund-service.php';
 		require_once $dir . 'webhooks/class-xpayeg-webhook-state.php';
 		require_once $dir . 'webhooks/class-xpayeg-webhook-configurator.php';
@@ -199,7 +197,6 @@ final class XPayEG_Plugin {
 			add_action( 'woocommerce_admin_field_payment_gateways', array( __CLASS__, 'hide_method_rows_in_admin' ), 5 );
 			XPayEG_Admin_Screen::register();
 			add_action( 'add_meta_boxes', array( 'XPayEG_Order_Panel', 'register' ) );
-			add_action( 'woocommerce_admin_order_totals_after_total', array( 'XPayEG_Order_Panel', 'render_refund_currency_note' ) );
 			XPayEG_WPFunnels_Compat::register_admin();
 		}
 

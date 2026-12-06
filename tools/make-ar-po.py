@@ -572,8 +572,6 @@ AR = {
     "Refund amount in %s": "مبلغ الاسترداد بعملة %s",
     "XPay refunds in %1$s at the rate locked when the customer paid: 1 %2$s = %3$s %1$s. The %1$s figure is what actually moves.":
         "يسترد XPay بعملة %1$s بسعر الصرف المثبَّت وقت دفع العميل: 1 %2$s = %3$s %1$s. مبلغ %1$s هو ما يتحرك فعليًا.",
-    "This order is priced in %1$s and XPay settles in %2$s. You can refund it in full from here. For part of it, use your XPay dashboard: the refund is recorded on this order automatically, usually within a minute.":
-        "هذا الطلب مسعَّر بعملة %1$s بينما يسوّي XPay بعملة %2$s. يمكنك استرداده بالكامل من هنا. أما الاسترداد الجزئي فمن لوحة تحكم XPay، ويُسجَّل على هذا الطلب تلقائيًا خلال دقيقة عادةً.",
     "Refundable at XPay:": "القابل للاسترداد لدى XPay:",
 
     # ── Key-field validation messages ────────────────────────────────
@@ -663,12 +661,6 @@ AR = {
     "Pay for this order": "ادفع لهذا الطلب",
 
     # ── Refund result wording ────────────────────────────────────────
-    "XPay refunded %3$s, which it reports to the customer as %2$s. You asked for %1$s. The difference is rounding between the two currencies; the settled amount is the one that moved.":
-        "استرد XPay مبلغ %3$s، ويعرضه للعميل كـ %2$s. أنت طلبت %1$s. الفرق تقريب بين العملتين، والمبلغ المُسوّى هو ما تحرك فعليًا.",
-    "XPay refunded the remaining balance, which it reports to the customer as %2$s. You asked for %1$s. The difference is rounding between the two currencies.":
-        "استرد XPay الرصيد المتبقي، ويعرضه للعميل كـ %2$s. أنت طلبت %1$s. الفرق تقريب بين العملتين.",
-    "This order is not in EGP, and XPay reads refund amounts as EGP, so a part-refund from here would move the wrong amount. Refund the full order instead, which works, or issue the part-refund from your XPay dashboard. A dashboard refund is recorded here automatically.":
-        "هذا الطلب ليس بالجنيه المصري، وXPay يقرأ مبالغ الاسترداد بالجنيه المصري، فالاسترداد الجزئي من هنا سيحرّك مبلغًا خاطئًا. استرد الطلب بالكامل من هنا، وهذا يعمل، أو نفّذ الاسترداد الجزئي من لوحة تحكم XPay. يُسجَّل استرداد اللوحة هنا تلقائيًا.",
 
     # ── Webhook health failure reasons ───────────────────────────────
     "No signing secret is saved for this mode, so deliveries cannot be verified.":

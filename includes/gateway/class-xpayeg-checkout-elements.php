@@ -675,9 +675,8 @@ final class XPayEG_Checkout_Elements {
 	/**
 	 * Is one of this session's payment attempts still settling?
 	 *
-	 * Null for "cannot tell", the same shape and for the same reason as
-	 * XPayEG_Refundable::from_session(): a payload that did not expand its
-	 * charges says nothing about them, and absent is not empty.
+	 * Null for "cannot tell": a payload that did not expand its charges
+	 * says nothing about them, and absent is not empty.
 	 *
 	 * A missing `paymentIntent` key is a payload we do not recognise, so it
 	 * answers null. A `paymentIntent` of null is not: the response always

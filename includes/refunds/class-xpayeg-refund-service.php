@@ -19,23 +19,6 @@ defined( 'ABSPATH' ) || exit;
 
 class XPayEG_Refund_Service {
 
-	/**
-	 * How far a refund's customer-facing figure may sit from what was asked
-	 * before it counts as a disagreement rather than rounding.
-	 *
-	 * ONE minor unit, and the number is derived rather than picked. A
-	 * non-EGP amount round-trips through EGP and both conversions truncate;
-	 * truncation loses less than one unit of the currency it lands in, so
-	 * the two truncations cannot move the answer by more than one unit of
-	 * the customer's own currency. The plugin's own FxTest pins an instance
-	 * of it: 2501 becomes 127576 becomes 2500.
-	 *
-	 * Anything beyond this is a real difference — most often a refund taken
-	 * in the XPay dashboard first, leaving less remaining than WooCommerce
-	 * thinks — and must still fail with the money moved.
-	 */
-	const ROUNDING_TOLERANCE_MINOR = 1;
-
 	/** @var XPayEG_Api_Client */
 	private $client;
 
@@ -56,108 +39,23 @@ class XPayEG_Refund_Service {
 			throw XPayEG_Api_Exception::not_configured( 'payment intent for this order' );
 		}
 
-		$currency       = strtoupper( $order->get_currency() );
-		$requested      = XPayEG_Money::to_minor( (string) $amount, $currency );
-		$settles_direct = XPayEG_Constants::SETTLEMENT_CURRENCY === $currency;
+		$currency  = strtoupper( $order->get_currency() );
+		$requested = XPayEG_Money::to_minor( (string) $amount, $currency );
 
 		/*
-		 * A refund amount has no currency on the wire.
-		 *
-		 * `CreateRefundDto` carries no currency field, and the platform
-		 * reads the integer it is given as minor units of the charge's
-		 * PROCESSING currency, which is always EGP. So the same `2500`
-		 * means "$25.00" leaving WooCommerce and "EGP 25.00" arriving at
-		 * XPay: about two per cent of the intended refund, answered
-		 * SUCCEEDED. That is the whole of the problem.
-		 *
-		 * There is exactly one way to refund a non-EGP order safely, and it
-		 * is to state no amount at all. `amount` is optional, and omitting
-		 * it refunds the full remaining balance in EGP, converted by the
-		 * platform at the rate it locked when the shopper paid. Verified
-		 * against the live test API: a charge of 11000 with 100 already
-		 * refunded answered a bare request with exactly 10900.
-		 *
-		 * A full refund therefore needs no arithmetic. A partial one needs
-		 * the amount converted, and the rate to convert it at is the one
-		 * XPay locked when the shopper paid — carried on the charge and
-		 * never recomputed, which is what makes an old order refundable at
-		 * the price it was actually sold at.
+		 * The amount is stated in the order's own currency, always. XPay
+		 * reads a refund amount in the payment's price currency, which is
+		 * the currency the order was placed in, and converts what goes back
+		 * to the card itself, at the rate the payment was taken at. So a
+		 * part refund of an order priced in USD and charged in EGP is the
+		 * merchant's own USD figure, unchanged, and the answer can be held
+		 * to exactly that figure.
 		 */
-		/*
-		 * WHOLE ORDER MEANS NOTHING IS LEFT, NOT "THE REST EQUALS THE ASK".
-		 *
-		 * WooCommerce saves the refund record before it calls the gateway
-		 * (wc-order-functions.php:667 saves, :669 hands off to
-		 * wc_refund_payment), so get_total_refunded() already counts the
-		 * refund being processed and $outstanding is what remains AFTER it.
-		 *
-		 * Comparing that against $requested therefore answered true for a
-		 * refund of exactly half: on a 100.00 order with nothing refunded
-		 * before, a 50.00 request leaves 50.00 outstanding, and 50 == 50.
-		 * A non-EGP order then took the bare branch below, which states no
-		 * amount and lets the platform return the WHOLE remaining balance.
-		 * The merchant asked to refund half and gave back all of it.
-		 *
-		 * Nothing outstanding is the honest test, and it is true in exactly
-		 * the cases it should be: the last refund on an order, whatever its
-		 * size, and a single refund for the full amount.
-		 */
-		$outstanding = self::outstanding_minor( $order, $currency );
-		$whole_order = 0 === $outstanding;
-
 		$body = array(
 			'paymentIntentId' => $intent_id,
+			'amount'          => $requested,
 			'reason'          => XPayEG_Refund_Reason::REQUESTED_BY_CUSTOMER,
 		);
-
-		// Whether the amount on the wire is the merchant's own number or one
-		// converted from it. It decides what the answer is checked against.
-		$converted = false;
-
-		if ( $settles_direct ) {
-			// EGP orders keep stating their amount. It is the currency the
-			// platform reads, so the number is unambiguous, and saying it
-			// lets the response be checked against it.
-			$body['amount'] = $requested;
-		} elseif ( ! $whole_order ) {
-			$balance = $this->presentment_balance( $order );
-			if ( null === $balance || null === $balance['rate'] ) {
-				// No locked rate means no honest conversion. Refuse rather
-				// than reach for today's rate, which would price an old
-				// order at a number nobody agreed to.
-				XPayEG_Logger::event(
-					'refund.no_locked_rate',
-					array(
-						'order_id' => $order->get_id(),
-						'currency' => $currency,
-					)
-				);
-				throw XPayEG_Api_Exception::refund_currency_unsupported();
-			}
-
-			// Asking for everything that is left is not a partial. Stating
-			// no amount lets the platform work out the remainder itself,
-			// exactly, and takes rounding out of the commonest case.
-			if ( null !== $balance['refundable'] && $requested === $balance['refundable'] ) {
-				$whole_order = true;
-			} else {
-				$settlement = XPayEG_Fx::to_settlement( $requested, $balance['rate'], $currency, XPayEG_Constants::SETTLEMENT_CURRENCY );
-				if ( null === $settlement || $settlement <= 0 ) {
-					XPayEG_Logger::event(
-						'refund.conversion_failed',
-						array(
-							'order_id'  => $order->get_id(),
-							'currency'  => $currency,
-							'requested' => $requested,
-							'rate'      => $balance['rate'],
-						)
-					);
-					throw XPayEG_Api_Exception::refund_currency_unsupported();
-				}
-				$body['amount'] = $settlement;
-				$converted      = true;
-			}
-		}
 
 		// Deterministic key, not a per-request UUID: when a refund commits
 		// on the platform but its HTTP response is lost, WooCommerce rolls
@@ -202,145 +100,15 @@ class XPayEG_Refund_Service {
 		// a present-but-different value goes to a human with the money
 		// already moved, so the trail must live on the order, not only in
 		// the log.
-		/*
-		 * What to check the answer against depends on what was asked.
-		 *
-		 * When an amount was stated, the returned amount and currency must
-		 * equal it. When none was stated — a full refund on an order priced
-		 * in something other than EGP — the settlement figure is the
-		 * platform's to decide and there is nothing to compare it to. The
-		 * refund's own `presentmentDetails.amount` is what can be checked,
-		 * per XPayEG_Money::session_charge(), and it answers "XPay refunded
-		 * exactly the amount this order is for".
-		 *
-		 * That check is strictly stronger than the EGP one, which only
-		 * confirms the platform echoed our own number back. It is what
-		 * makes a bare request safe: a dashboard refund that landed first
-		 * leaves less remaining, the mirror comes back smaller, and this
-		 * fails closed with the money already moved and a note on the order.
-		 */
+		$returned_amount   = isset( $refund['amount'] ) && is_numeric( $refund['amount'] ) ? (int) $refund['amount'] : null;
 		$returned_currency = isset( $refund['currency'] ) && is_string( $refund['currency'] ) ? strtoupper( $refund['currency'] ) : '';
-		if ( $converted ) {
-			/*
-			 * A converted amount is checked against the MIRROR, not the EGP
-			 * we sent — echoing our own number back proves nothing about
-			 * what the customer received.
-			 *
-			 * A gap of a minor unit is expected and is not a failure. Both
-			 * conversions truncate, so asking for $25.01 can move EGP
-			 * 1,275.76 and be reported back as $25.00: the money is right,
-			 * the cent is an artefact of two truncations. Refusing there
-			 * would leave a completed refund unrecorded, which is worse
-			 * than a cent. So it is written on the order and allowed
-			 * through.
-			 *
-			 * BOUNDED, not waived, exactly as the bare branch below is.
-			 * Truncation loses less than one unit of the currency it lands
-			 * in, and two of them cannot move the answer further, so
-			 * anything larger is a real difference: a dashboard refund that
-			 * landed first leaves less remaining and the mirror comes back
-			 * smaller by an amount nobody agreed to. Recording that as
-			 * rounding would tell WooCommerce the customer was made whole
-			 * when they were not. It must fail with the money moved.
-			 */
-			$mirror          = self::presentment_amount( $refund );
-			$expected        = null;
-			$returned_amount = null;
-			if ( null !== $mirror && abs( $mirror - $requested ) > self::ROUNDING_TOLERANCE_MINOR ) {
-				// A real difference. Fall through to the check below, which
-				// reports it and refuses.
-				$expected        = $requested;
-				$returned_amount = $mirror;
-			} elseif ( null !== $mirror && $mirror !== $requested ) {
-				XPayEG_Logger::event(
-					'refund.presentment_rounding',
-					array(
-						'order_id'   => $order->get_id(),
-						'refund_id'  => $refund_id,
-						'requested'  => $requested,
-						'refunded'   => $mirror,
-						'settlement' => $body['amount'],
-					)
-				);
-				$order->add_order_note(
-					sprintf(
-						/* translators: 1: amount requested, 2: amount refunded, 3: settlement amount. */
-						__( 'XPay refunded %3$s, which it reports to the customer as %2$s. You asked for %1$s. The difference is rounding between the two currencies; the settled amount is the one that moved.', 'xpay-for-woocommerce' ),
-						wc_price( XPayEG_Money::from_minor( $requested, $currency ), array( 'currency' => $currency ) ),
-						wc_price( XPayEG_Money::from_minor( $mirror, $currency ), array( 'currency' => $currency ) ),
-						wc_price( XPayEG_Money::from_minor( (int) $body['amount'], XPayEG_Constants::SETTLEMENT_CURRENCY ), array( 'currency' => XPayEG_Constants::SETTLEMENT_CURRENCY ) )
-					)
-				);
-			}
-		} elseif ( isset( $body['amount'] ) ) {
-			$expected        = (int) $body['amount'];
-			$returned_amount = isset( $refund['amount'] ) && is_numeric( $refund['amount'] ) ? (int) $refund['amount'] : null;
-		} else {
-			$expected        = null;
-			$returned_amount = null;
-			/*
-			 * A BARE request: no amount was sent, so the platform returned
-			 * the whole remaining balance. There is nothing to verify the
-			 * amount against — we did not name one.
-			 *
-			 * A non-EGP balance can differ by a minor unit after conversion.
-			 * The completed refund is recorded and the difference is noted.
-			 *
-			 * BOUNDED, not waived. The artefact is at most one minor unit:
-			 * each conversion truncates, and truncation loses less than one
-			 * unit of the currency it lands in. Anything larger is not
-			 * rounding — a dashboard refund that landed first leaves less
-			 * remaining, the mirror comes back smaller by a real amount,
-			 * and that must still fail with the money moved. The check
-			 * below is what keeps it failing.
-			 *
-			 * The CURRENCY check stays too. A refund reported in a currency
-			 * this order is not in is a disagreement, not an artefact.
-			 */
-			$mirror = self::presentment_amount( $refund );
-			if ( null !== $mirror && abs( $mirror - $requested ) > self::ROUNDING_TOLERANCE_MINOR ) {
-				// A real difference. Fall through to the check below, which
-				// reports it and refuses.
-				$expected        = $requested;
-				$returned_amount = $mirror;
-			} elseif ( null !== $mirror && $mirror !== $requested ) {
-				XPayEG_Logger::event(
-					'refund.presentment_rounding',
-					array(
-						'order_id'  => $order->get_id(),
-						'refund_id' => $refund_id,
-						'requested' => $requested,
-						'refunded'  => $mirror,
-						'bare'      => true,
-					)
-				);
-				$order->add_order_note(
-					sprintf(
-						/* translators: 1: amount requested, 2: amount XPay reports to the customer. */
-						__( 'XPay refunded the remaining balance, which it reports to the customer as %2$s. You asked for %1$s. The difference is rounding between the two currencies.', 'xpay-for-woocommerce' ),
-						wc_price( XPayEG_Money::from_minor( $requested, $currency ), array( 'currency' => $currency ) ),
-						wc_price( XPayEG_Money::from_minor( $mirror, $currency ), array( 'currency' => $currency ) )
-					)
-				);
-			}
-			// The settlement currency is the platform's business here; the
-			// mirror is what has to be in the order's currency.
-			$returned_currency = self::presentment_currency( $refund );
-		}
-
-		if ( $converted ) {
-			// Already reconciled above, against the mirror rather than the
-			// echo. The currency check below belongs to the other two paths.
-			$returned_currency = '';
-		}
-
-		if ( ( null !== $returned_amount && $expected !== $returned_amount ) || ( '' !== $returned_currency && $currency !== $returned_currency ) ) {
+		if ( ( null !== $returned_amount && $requested !== $returned_amount ) || ( '' !== $returned_currency && $currency !== $returned_currency ) ) {
 			XPayEG_Logger::event(
 				'refund.result_mismatch',
 				array(
 					'order_id'          => $order->get_id(),
 					'refund_id'         => $refund_id,
-					'requested_amount'  => $expected,
+					'requested_amount'  => $requested,
 					'returned_amount'   => $returned_amount,
 					'returned_currency' => $returned_currency,
 				)
@@ -367,19 +135,20 @@ class XPayEG_Refund_Service {
 			)
 		);
 
+		$to_card = self::card_amount( $refund );
 		XPayEG_Logger::event(
 			'refund.submitted',
 			array(
-				'order_id'  => $order->get_id(),
-				'intent_id' => $intent_id,
-				'refund_id' => $refund_id,
-				// The order's own currency, always. On a bare request the
-				// settlement figure is the platform's and is recorded below
-				// as `settled`, so the log can answer both "what did the
-				// merchant ask for" and "what actually moved".
-				'amount'    => $requested,
-				'currency'  => $currency,
-				'settled'   => isset( $refund['amount'] ) && is_numeric( $refund['amount'] ) ? (int) $refund['amount'] : null,
+				'order_id'      => $order->get_id(),
+				'intent_id'     => $intent_id,
+				'refund_id'     => $refund_id,
+				'amount'        => $requested,
+				'currency'      => $currency,
+				// What goes back to the card when it was charged in another
+				// currency, so the log answers both "what did the merchant
+				// ask for" and "what actually moved".
+				'card_amount'   => null === $to_card ? null : $to_card['amount'],
+				'card_currency' => null === $to_card ? null : $to_card['currency'],
 			)
 		);
 
@@ -387,99 +156,24 @@ class XPayEG_Refund_Service {
 	}
 
 	/**
-	 * What XPay still holds for this order, in the customer's own currency,
-	 * and the rate it was locked at.
+	 * What goes back to the card when it was charged in another currency
+	 * than the order's, or null when it was not.
 	 *
-	 * One extra call, made only for a partial refund on an order priced in
-	 * something other than EGP — the one case that cannot be answered from
-	 * WooCommerce's own records. Everything it returns is a figure the
-	 * platform authored: the charge's presentment amount, the sum of the
-	 * refunds' own presentment amounts, and the locked rate as the string it
-	 * was stored as.
-	 *
-	 * @param WC_Order $order Order being refunded.
-	 * @return array{rate:?string,refundable:?int,currency:string}|null
+	 * @param array $refund Refund object from the API.
+	 * @return array{amount:int,currency:string}|null
 	 */
-	private function presentment_balance( WC_Order $order ): ?array {
-		$session_id = (string) $order->get_meta( XPayEG_Constants::META_SESSION_ID );
-		if ( '' === $session_id ) {
+	private static function card_amount( array $refund ): ?array {
+		$details = isset( $refund['presentmentDetails'] ) && is_array( $refund['presentmentDetails'] ) ? $refund['presentmentDetails'] : array();
+		if ( ! isset( $details['presentmentAmount'], $details['presentmentCurrency'] )
+			|| ! is_numeric( $details['presentmentAmount'] )
+			|| ! is_string( $details['presentmentCurrency'] )
+		) {
 			return null;
 		}
-
-		try {
-			$session = $this->client->get_checkout_session( $session_id );
-		} catch ( XPayEG_Api_Exception $e ) {
-			XPayEG_Logger::event(
-				'refund.balance_unreadable',
-				array(
-					'order_id' => $order->get_id(),
-					'code'     => $e->get_error_code(),
-				)
-			);
-			return null;
-		}
-
-		$answer = XPayEG_Refundable::from_session( $session );
-		if ( null === $answer || null === $answer['presentment'] ) {
-			return null;
-		}
-
 		return array(
-			'rate'       => $answer['presentment']['rate'],
-			// Absent when the refunds on the payload do not account for what
-			// the charge says went back. A missing figure only costs the
-			// "asking for everything left" shortcut; it does not block.
-			'refundable' => isset( $answer['presentment']['refundable'] ) ? (int) $answer['presentment']['refundable'] : null,
-			'currency'   => $answer['presentment']['currency'],
+			'amount'   => (int) $details['presentmentAmount'],
+			'currency' => strtoupper( $details['presentmentCurrency'] ),
 		);
-	}
-
-	/**
-	 * What this order still owes back, in minor units of its own currency.
-	 *
-	 * WooCommerce's own ledger, deliberately: the refund box has already
-	 * validated the admin's figure against exactly this number
-	 * (class-wc-ajax.php:2414), so testing against anything else here would
-	 * disagree with the screen the admin is looking at. The platform's view
-	 * is the backstop, not the input.
-	 *
-	 * @param WC_Order $order    Order being refunded.
-	 * @param string   $currency Order currency, already uppercased.
-	 */
-	private static function outstanding_minor( WC_Order $order, string $currency ): int {
-		return XPayEG_Money::to_minor( (string) $order->get_total(), $currency )
-			- XPayEG_Money::to_minor( (string) $order->get_total_refunded(), $currency );
-	}
-
-
-	/**
-	 * The refund's amount in the CUSTOMER's currency, when it carries one.
-	 *
-	 * Present only when the charge was converted, i.e. exactly the case
-	 * where the settlement figure is unverifiable from here. Null otherwise,
-	 * which the caller
-	 * treats as "nothing to check" rather than "zero".
-	 *
-	 * @param array $refund Refund object from the API.
-	 */
-	private static function presentment_amount( array $refund ): ?int {
-		if ( ! isset( $refund['presentmentDetails'] ) || ! is_array( $refund['presentmentDetails'] ) ) {
-			return null;
-		}
-		$amount = $refund['presentmentDetails']['amount'] ?? null;
-		return is_numeric( $amount ) ? (int) $amount : null;
-	}
-
-	/**
-	 * @param array $refund Refund object from the API.
-	 * @return string Uppercase currency, or '' when the refund carries no mirror.
-	 */
-	private static function presentment_currency( array $refund ): string {
-		if ( ! isset( $refund['presentmentDetails'] ) || ! is_array( $refund['presentmentDetails'] ) ) {
-			return '';
-		}
-		$currency = $refund['presentmentDetails']['currency'] ?? null;
-		return is_string( $currency ) ? strtoupper( $currency ) : '';
 	}
 
 	/**
@@ -614,9 +308,9 @@ class XPayEG_Refund_Service {
 
 	/**
 	 * The refund amount as a decimal string in the ORDER's currency, or
-	 * null when it cannot be stated without guessing. Presentment in the
-	 * mirror, settlement at the top level, per XPayEG_Money::session_charge();
-	 * here the mirror is the refund's OWN, prorated at the charge's locked rate.
+	 * null when it cannot be stated without guessing. A refund's `amount`
+	 * is in the payment's price currency, which is the order's; one in any
+	 * other currency is not this order's figure.
 	 *
 	 * @param array    $refund Refund payload from the charge's refunds[].
 	 * @param WC_Order $order  Order being mirrored into.
@@ -626,11 +320,6 @@ class XPayEG_Refund_Service {
 
 		if ( isset( $refund['currency'], $refund['amount'] ) && is_numeric( $refund['amount'] ) && strtoupper( (string) $refund['currency'] ) === $order_currency ) {
 			return XPayEG_Money::from_minor( (int) $refund['amount'], $order_currency );
-		}
-		if ( isset( $refund['presentmentDetails']['currency'], $refund['presentmentDetails']['amount'] )
-			&& is_numeric( $refund['presentmentDetails']['amount'] )
-			&& strtoupper( (string) $refund['presentmentDetails']['currency'] ) === $order_currency ) {
-			return XPayEG_Money::from_minor( (int) $refund['presentmentDetails']['amount'], $order_currency );
 		}
 		return null;
 	}
@@ -681,8 +370,6 @@ class XPayEG_Refund_Service {
 				return __( 'XPay accepted the request but did not complete the refund. Check the payment in your XPay dashboard before retrying.', 'xpay-for-woocommerce' );
 			case XPayEG_Error_Codes::REFUND_PENDING:
 				return __( 'XPay accepted this refund and is still processing it. Do not submit it again. Check the payment in your XPay dashboard and record the refund here once it completes.', 'xpay-for-woocommerce' );
-			case XPayEG_Error_Codes::REFUND_CURRENCY_UNSUPPORTED:
-				return __( 'This order is not in EGP, and XPay reads refund amounts as EGP, so a part-refund from here would move the wrong amount. Refund the full order instead, which works, or issue the part-refund from your XPay dashboard. A dashboard refund is recorded here automatically.', 'xpay-for-woocommerce' );
 			case XPayEG_Error_Codes::REFUND_RESULT_MISMATCH:
 				return __( 'XPay completed this refund with a different amount or currency than requested, so it was not recorded in WooCommerce. Check the payment in your XPay dashboard before doing anything else.', 'xpay-for-woocommerce' );
 			case XPayEG_Error_Codes::TRANSPORT_ERROR:

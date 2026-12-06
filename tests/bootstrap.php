@@ -37,9 +37,7 @@ require_once dirname( __DIR__ ) . '/includes/constants/class-xpayeg-charge-statu
 require_once dirname( __DIR__ ) . '/includes/api/class-xpayeg-api-exception.php';
 require_once dirname( __DIR__ ) . '/includes/api/class-xpayeg-signature.php';
 require_once dirname( __DIR__ ) . '/includes/api/class-xpayeg-money.php';
-require_once dirname( __DIR__ ) . '/includes/api/class-xpayeg-fx.php';
 require_once dirname( __DIR__ ) . '/includes/logger/class-xpayeg-redactor.php';
-require_once dirname( __DIR__ ) . '/includes/refunds/class-xpayeg-refundable.php';
 // Only its pure decision tables run here; everything WordPress-touching
 // in it belongs to the integration suite.
 require_once dirname( __DIR__ ) . '/includes/connect/class-xpayeg-connect.php';

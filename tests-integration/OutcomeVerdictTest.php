@@ -157,9 +157,8 @@ class OutcomeVerdictTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Absent is not empty, the same rule XPayEG_Refundable reads charges by.
-	 * An intent whose charges were not expanded says nothing about them, and
-	 * "nothing" is not "nothing is moving".
+	 * Absent is not empty. An intent whose charges were not expanded says
+	 * nothing about them, and "nothing" is not "nothing is moving".
 	 */
 	public function test_an_intent_without_its_charges_is_not_a_retry(): void {
 		$session                  = $this->session_with_charges( array() );

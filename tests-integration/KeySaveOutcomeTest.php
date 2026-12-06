@@ -169,6 +169,46 @@ class KeySaveOutcomeTest extends XPayEG_Integration_Test_Case {
 		);
 	}
 
+	/**
+	 * Every amount is converted with the plugin's own decimals table. A
+	 * currency XPay states with other decimals would be charged ten or a
+	 * hundred times off, so it is not offered at all.
+	 */
+	public function test_a_currency_whose_decimals_disagree_is_not_offered(): void {
+		$this->xpayeg_answers_account(
+			array(
+				'supportedCurrencies' => array(
+					array(
+						'code'               => 'EGP',
+						'decimals'           => 2,
+						'paymentMethodTypes' => array( 'card' ),
+					),
+					array(
+						'code'               => 'KWD',
+						'decimals'           => 2,
+						'paymentMethodTypes' => array( 'card' ),
+					),
+				),
+			)
+		);
+
+		$this->save_keys();
+
+		$this->assertSame(
+			array( 'EGP' => array( 'card' ) ),
+			get_option( XPayEG_Constants::account_methods_option( false ) ),
+			'KWD is three decimals here; XPay saying two must hide it, not charge a tenth of the price.'
+		);
+		$this->assertSame( array( 'KWD' ), get_option( XPayEG_Constants::account_refused_currencies_option( false ) ) );
+
+		// A later read where XPay and the plugin agree lifts the refusal.
+		remove_all_filters( 'pre_http_request', 2 );
+		$this->xpayeg_answers_account();
+		$this->save_keys();
+
+		$this->assertFalse( get_option( XPayEG_Constants::account_refused_currencies_option( false ) ) );
+	}
+
 	/* ── The key is wrong ────────────────────────────────────────────── */
 
 	public function test_a_refused_key_is_reported_as_a_bad_key(): void {

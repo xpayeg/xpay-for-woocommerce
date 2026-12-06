@@ -326,23 +326,22 @@ class XPayEG_Order_Sync {
 	}
 
 	/**
-	 * True when the session states a charged amount that does not equal
-	 * the order's total. Presentment first, settlement second, per
-	 * XPayEG_Money::session_charge(). Missing/malformed fields answer false:
-	 * only a present-but-different value may block a payment.
+	 * True when the session states a price that does not equal the order's
+	 * total, per XPayEG_Money::session_price(). Missing/malformed fields
+	 * answer false: only a present-but-different value may block a payment.
 	 *
 	 * @param array    $session Session payload (webhook or API fetch).
 	 * @param WC_Order $order   Order about to be marked paid.
 	 */
 	private static function charged_amount_disagrees( array $session, WC_Order $order ): bool {
-		$charge = XPayEG_Money::session_charge( $session );
-		if ( null === $charge ) {
+		$price = XPayEG_Money::session_price( $session );
+		if ( null === $price ) {
 			return false;
 		}
 		$expected = XPayEG_Money::to_minor( $order->get_total(), $order->get_currency() );
 
-		return strtoupper( $order->get_currency() ) !== $charge['currency']
-			|| $expected !== $charge['amount'];
+		return strtoupper( $order->get_currency() ) !== $price['currency']
+			|| $expected !== $price['amount'];
 	}
 
 	/**
@@ -353,9 +352,9 @@ class XPayEG_Order_Sync {
 	 * @param WC_Order $order   Held order.
 	 */
 	private static function mismatch_note( array $session, WC_Order $order ): string {
-		$charge   = XPayEG_Money::session_charge( $session );
-		$currency = null === $charge ? $order->get_currency() : $charge['currency'];
-		$amount   = null === $charge ? 0 : $charge['amount'];
+		$price    = XPayEG_Money::session_price( $session );
+		$currency = null === $price ? $order->get_currency() : $price['currency'];
+		$amount   = null === $price ? 0 : $price['amount'];
 		return sprintf(
 			/* translators: 1: the amount XPay charged, 2: this order's total. */
 			__( 'XPay charged %1$s but this order totals %2$s. Review the payment in your XPay dashboard, adjust the order if needed, then complete or refund it manually.', 'xpay-for-woocommerce' ),
@@ -374,10 +373,10 @@ class XPayEG_Order_Sync {
 	 * @param array $session Session payload (webhook or API fetch).
 	 */
 	private static function cancelled_note( array $session ): string {
-		$charge   = XPayEG_Money::session_charge( $session );
-		$amount   = null === $charge
+		$price    = XPayEG_Money::session_price( $session );
+		$amount   = null === $price
 			? ''
-			: wc_price( XPayEG_Money::from_minor( (string) $charge['amount'], $charge['currency'] ), array( 'currency' => $charge['currency'] ) );
+			: wc_price( XPayEG_Money::from_minor( (string) $price['amount'], $price['currency'] ), array( 'currency' => $price['currency'] ) );
 		$sentence = '' === $amount
 			? __( 'XPay took a payment for this order after it had already been cancelled.', 'xpay-for-woocommerce' )
 			: sprintf(

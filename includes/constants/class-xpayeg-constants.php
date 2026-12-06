@@ -97,6 +97,30 @@ final class XPayEG_Constants {
 		'xpay.app',
 	);
 
+	/**
+	 * Store currencies the XPay platform can charge, used ONLY as the
+	 * gateway-availability fallback for a store whose keys were written
+	 * around the save path (REST settings route), where no account was
+	 * fetched. The account's own map wins whenever it exists. Not a
+	 * decimals table: exponents live in XPayEG_Money::DECIMALS.
+	 */
+	const PLATFORM_CURRENCIES = array(
+		'EGP',
+		'USD',
+		'EUR',
+		'GBP',
+		'SAR',
+		'AED',
+		'QAR',
+		'KWD',
+		'JOD',
+		'OMR',
+		'BHD',
+		'AUD',
+		'CAD',
+		'CNY',
+	);
+
 	/*
 	 * Order meta keys. The XPay resource IDs are stored verbatim (cs_…, pi_…)
 	 * for support traceability.
@@ -299,6 +323,19 @@ final class XPayEG_Constants {
 	}
 
 	/**
+	 * The currencies the account offers but this plugin refuses for one
+	 * plane, because XPay states different decimals for them than the
+	 * plugin converts with. Written with the account methods map, and
+	 * read before it, so a refused currency stays hidden even when the
+	 * map is empty and the gates fall back to the platform list.
+	 *
+	 * @param bool $live_mode Which plane.
+	 */
+	public static function account_refused_currencies_option( bool $live_mode ): string {
+		return 'xpayeg_account_refused_currencies_' . ( $live_mode ? 'live' : 'test' );
+	}
+
+	/**
 	 * The cached wallet setup map for one plane: wallet type => whether
 	 * its website setup is complete in the merchant's XPay dashboard.
 	 * Written with the account methods map.
@@ -384,19 +421,6 @@ final class XPayEG_Constants {
 
 	/** Gateway id — also the settings option suffix (woocommerce_xpayeg_settings). */
 	const GATEWAY_ID = 'xpayeg';
-
-	/**
-	 * The currency XPay actually moves money in.
-	 *
-	 * XPay settles supported foreign-currency payments in EGP. A store may
-	 * price in any of the
-	 * currencies XPayEG_Money knows; that price is converted at a rate locked
-	 * when the session is created, and every charge, payout and refund is
-	 * denominated here. Named rather than written 'EGP' inline so the
-	 * places that depend on the distinction are greppable — the refund path
-	 * above all, where an amount travels with no currency attached to it.
-	 */
-	const SETTLEMENT_CURRENCY = 'EGP';
 
 	/**
 	 * True for the combined gateway AND its per-method rows (xpayeg_card,

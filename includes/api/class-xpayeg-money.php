@@ -18,25 +18,40 @@ defined( 'ABSPATH' ) || exit;
 final class XPayEG_Money {
 
 	/**
-	 * Minor-unit exponents for the currencies XPay supports.
-	 * Everything else defaults to 2.
+	 * Minor-unit exponents for the ISO 4217 currencies that are not
+	 * 2 decimals. Everything else defaults to 2.
 	 */
 	const DECIMALS = array(
-		'EGP' => 2,
-		'USD' => 2,
-		'EUR' => 2,
-		'GBP' => 2,
-		'SAR' => 2,
-		'AED' => 2,
-		'QAR' => 2,
-		'KWD' => 3,
-		'JOD' => 3,
-		'OMR' => 3,
+		// 0-decimal ISO 4217 currencies.
+		'BIF' => 0,
+		'CLP' => 0,
+		'DJF' => 0,
+		'GNF' => 0,
+		'ISK' => 0,
+		'JPY' => 0,
+		'KMF' => 0,
+		'KRW' => 0,
+		'MGA' => 0,
+		'PYG' => 0,
+		'RWF' => 0,
+		'UGX' => 0,
+		'UYI' => 0,
+		'VND' => 0,
+		'VUV' => 0,
+		'XAF' => 0,
+		'XOF' => 0,
+		'XPF' => 0,
+		// 3-decimal ISO 4217 currencies.
 		'BHD' => 3,
+		'IQD' => 3,
+		'JOD' => 3,
+		'KWD' => 3,
 		'LYD' => 3,
-		'AUD' => 2,
-		'CAD' => 2,
-		'CNY' => 2,
+		'OMR' => 3,
+		'TND' => 3,
+		// 4-decimal ISO 4217 currencies.
+		'CLF' => 4,
+		'UYW' => 4,
 	);
 
 	public static function decimals( string $currency ): int {
@@ -82,22 +97,20 @@ final class XPayEG_Money {
 	}
 
 	/**
-	 * What a checkout session says it is charging: amount and currency, or
-	 * null when it does not say.
+	 * What a checkout session is priced at: amount and currency, or null
+	 * when it does not say.
+	 *
+	 * Every amount on a session is in its price currency, the currency the
+	 * order was placed in. When the card is charged in another currency,
+	 * `presentmentDetails` says what it is charged; that figure is never
+	 * the order's, so it is not read here.
 	 *
 	 * **`amountSubtotal`, never `amountTotal`.** The platform computes
-	 * `amountTotal = processingSubtotal − discount + platformFee +
-	 * collectedVat`. The plugin sends one
-	 * line item carrying the order total and nothing else, so the figure
-	 * that comes back matching what was sent is the subtotal. On any account
-	 * with VAT collection or pass-through fees enabled, `amountTotal` is not
-	 * the amount represented by the plugin's line item.
-	 *
-	 * **Presentment first.** When the merchant prices in a currency other
-	 * than the one they settle in, `presentmentDetails` is the customer-
-	 * facing mirror and is the figure that corresponds to the WooCommerce
-	 * order total. Reading the processing figure there compares two
-	 * different currencies' numbers.
+	 * `amountTotal = subtotal − discount + platformFee + collectedVat`.
+	 * The plugin sends one line item carrying the order total and nothing
+	 * else, so the figure that comes back matching what was sent is the
+	 * subtotal. On any account with VAT collection or pass-through fees
+	 * enabled, `amountTotal` is not the amount of the plugin's line item.
 	 *
 	 * Returns null rather than guessing: a missing field must never be able
 	 * to block a payment, only a present-and-different one.
@@ -106,20 +119,16 @@ final class XPayEG_Money {
 	 * @return array{amount:int,currency:string}|null
 	 * @see https://docs.xpay.app/en/api-reference/objects/checkout-session
 	 */
-	public static function session_charge( array $session ): ?array {
-		$presentment = isset( $session['presentmentDetails'] ) && is_array( $session['presentmentDetails'] ) ? $session['presentmentDetails'] : array();
-
-		foreach ( array( $presentment, $session ) as $source ) {
-			if ( isset( $source['amountSubtotal'], $source['currency'] )
-				&& is_numeric( $source['amountSubtotal'] )
-				&& is_string( $source['currency'] )
-				&& '' !== $source['currency']
-			) {
-				return array(
-					'amount'   => (int) $source['amountSubtotal'],
-					'currency' => strtoupper( $source['currency'] ),
-				);
-			}
+	public static function session_price( array $session ): ?array {
+		if ( isset( $session['amountSubtotal'], $session['currency'] )
+			&& is_numeric( $session['amountSubtotal'] )
+			&& is_string( $session['currency'] )
+			&& '' !== $session['currency']
+		) {
+			return array(
+				'amount'   => (int) $session['amountSubtotal'],
+				'currency' => strtoupper( $session['currency'] ),
+			);
 		}
 
 		return null;

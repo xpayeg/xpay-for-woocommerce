@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0
+
+### Minor Changes
+
+- Orders priced in a currency other than EGP can be refunded in full or in part from WooCommerce, in the order's own currency, and XPay returns the matching amount to the card at the rate the customer paid.
+
+### Patch Changes
+
+- Prices in currencies that don't use two decimal places are now sent to XPay with the correct number of decimal places.
+
 ## 1.1.1
 
 ### Patch Changes

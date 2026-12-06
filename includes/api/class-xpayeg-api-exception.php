@@ -139,16 +139,6 @@ class XPayEG_Api_Exception extends Exception {
 	}
 
 	/**
-	 * The order's currency cannot be refunded through the API: refund
-	 * amounts are interpreted in the charge's processing currency (always
-	 * EGP), so a WooCommerce amount in any other currency would move the
-	 * wrong money. Refused before any API call is made.
-	 */
-	public static function refund_currency_unsupported(): self {
-		return new self( 'Partial refunds are processed in EGP; this order is priced in another currency', XPayEG_Error_Codes::REFUND_CURRENCY_UNSUPPORTED );
-	}
-
-	/**
 	 * The API returned SUCCEEDED but the refund object's amount or currency
 	 * differs from what was requested. WooCommerce must not record the
 	 * requested numbers as fact — a human reconciles from the dashboard.

@@ -33,6 +33,12 @@ final class MoneyTest extends TestCase {
 			'KWD integer'                   => array( '7', 'KWD', 7000 ),
 			'Unknown currency defaults to 2' => array( '3.14', 'XXX', 314 ),
 			'Negative amount'               => array( '-2.50', 'EGP', -250 ),
+			'JPY zero decimals'             => array( '150', 'JPY', 150 ),
+			'JPY rounds to whole units'     => array( '150.6', 'JPY', 151 ),
+			'UYI zero decimals'             => array( '42', 'UYI', 42 ),
+			'CLF four decimals'             => array( '1.2345', 'CLF', 12345 ),
+			'CLF rounds half-up on the fifth' => array( '1.23456', 'CLF', 12346 ),
+			'UYW four decimals'             => array( '0.0001', 'UYW', 1 ),
 		);
 	}
 

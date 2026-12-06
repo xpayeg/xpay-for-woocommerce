@@ -295,13 +295,13 @@ class XPayEG_Checkout_Service {
 			return null;
 		}
 
-		$charge = XPayEG_Money::session_charge( $session );
-		if ( null === $charge ) {
+		$price = XPayEG_Money::session_price( $session );
+		if ( null === $price ) {
 			return null;
 		}
 
 		$currency = strtoupper( $order->get_currency() );
-		if ( $charge['currency'] !== $currency ) {
+		if ( $price['currency'] !== $currency ) {
 			// Currency is one of the fields the platform refuses on an
 			// update, so this order needs a session of its own.
 			return null;
@@ -420,10 +420,10 @@ class XPayEG_Checkout_Service {
 		// currency whose minor units happen to equal the old total, and a
 		// matching number in the wrong currency is the worst kind of match.
 		//
-		// Both figures come from the shared helper: presentment first,
-		// settlement second, per XPayEG_Money::session_charge().
-		$charge = XPayEG_Money::session_charge( $session );
-		if ( null === $charge ) {
+		// Both figures come from the shared helper,
+		// XPayEG_Money::session_price().
+		$price = XPayEG_Money::session_price( $session );
+		if ( null === $price ) {
 			return false;
 		}
 
@@ -444,8 +444,8 @@ class XPayEG_Checkout_Service {
 
 		return XPayEG_Session_Status::OPEN === $status
 			&& ! $expired
-			&& strtoupper( $order->get_currency() ) === $charge['currency']
-			&& XPayEG_Money::to_minor( $order->get_total(), $order->get_currency() ) === $charge['amount']
+			&& strtoupper( $order->get_currency() ) === $price['currency']
+			&& XPayEG_Money::to_minor( $order->get_total(), $order->get_currency() ) === $price['amount']
 			&& $this->methods_match( $session );
 	}
 

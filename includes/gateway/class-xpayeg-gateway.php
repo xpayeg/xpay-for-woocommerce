@@ -216,12 +216,16 @@ class XPayEG_Gateway extends WC_Payment_Gateway {
 		 * (merchant processors ∩ platform currencies with a rate to EGP),
 		 * which is why the old machinery for the exchange_rate_not_found
 		 * rejection is gone: a listed currency cannot meet it. The
-		 * hardcoded platform enum (XPayEG_Money::DECIMALS) remains only as
-		 * the fallback for a store whose keys were written around the
-		 * save path (REST settings route), where no account was fetched.
+		 * hardcoded platform enum (XPayEG_Constants::PLATFORM_CURRENCIES)
+		 * remains only as the fallback for a store whose keys were written
+		 * around the save path (REST settings route), where no account was
+		 * fetched.
 		 */
+		if ( $this->currency_refused( get_woocommerce_currency() ) ) {
+			return false;
+		}
 		$map       = $this->account_methods_map();
-		$supported = array() !== $map ? array_keys( $map ) : array_keys( XPayEG_Money::DECIMALS );
+		$supported = array() !== $map ? array_keys( $map ) : XPayEG_Constants::PLATFORM_CURRENCIES;
 		return in_array( strtoupper( get_woocommerce_currency() ), array_map( 'strtoupper', $supported ), true );
 	}
 
@@ -248,6 +252,18 @@ class XPayEG_Gateway extends WC_Payment_Gateway {
 	}
 
 	/**
+	 * Whether the account offers this currency with decimals this plugin
+	 * does not convert with. Such a currency is never offered: every
+	 * amount would be sent ten or a hundred times off.
+	 *
+	 * @param string $currency Currency code, any case.
+	 */
+	public function currency_refused( string $currency ): bool {
+		$refused = get_option( XPayEG_Constants::account_refused_currencies_option( ! $this->is_test_mode() ), array() );
+		return is_array( $refused ) && in_array( strtoupper( $currency ), $refused, true );
+	}
+
+	/**
 	 * The method types this account can charge a given currency with, or
 	 * null when no account map is cached — the callers' cue to fall back
 	 * to the single unfiltered row rather than hiding everything.
@@ -256,6 +272,9 @@ class XPayEG_Gateway extends WC_Payment_Gateway {
 	 * @return string[]|null
 	 */
 	public function methods_for_currency( string $currency ): ?array {
+		if ( $this->currency_refused( $currency ) ) {
+			return array();
+		}
 		$map = $this->account_methods_map();
 		if ( array() === $map ) {
 			return null;
@@ -1062,6 +1081,7 @@ class XPayEG_Gateway extends WC_Payment_Gateway {
 	public static function forget_account_facts( bool $live ): void {
 		delete_option( XPayEG_Constants::account_checked_option( $live ) );
 		delete_option( XPayEG_Constants::account_methods_option( $live ) );
+		delete_option( XPayEG_Constants::account_refused_currencies_option( $live ) );
 		delete_option( XPayEG_Constants::account_wallets_option( $live ) );
 		delete_option( XPayEG_Constants::merchant_id_option( $live ) );
 		delete_option( XPayEG_Constants::merchant_name_option( $live ) );
@@ -1098,19 +1118,22 @@ class XPayEG_Gateway extends WC_Payment_Gateway {
 		// Currency code => the method types that can charge it, in the
 		// account's own order. Both availability gates read this: the
 		// store-currency gate its keys, the per-method rows its values.
-		$map = array();
-		if ( isset( $account['supportedCurrencies'] ) && is_array( $account['supportedCurrencies'] ) ) {
-			foreach ( $account['supportedCurrencies'] as $row ) {
-				if ( ! is_array( $row ) || ! isset( $row['code'] ) || ! is_string( $row['code'] ) || '' === $row['code'] ) {
-					continue;
-				}
-				$types = array();
-				if ( isset( $row['paymentMethodTypes'] ) && is_array( $row['paymentMethodTypes'] ) ) {
-					$types = array_values( array_unique( array_filter( $row['paymentMethodTypes'], 'is_string' ) ) );
-				}
-				$map[ strtoupper( $row['code'] ) ] = $types;
-			}
+		$refused = self::refused_currencies( $account );
+		foreach ( $refused as $code ) {
+			XPayEG_Logger::error(
+				'account.decimals_mismatch',
+				array(
+					'currency' => $code,
+					'plugin'   => XPayEG_Money::decimals( $code ),
+				)
+			);
 		}
+		if ( array() !== $refused ) {
+			update_option( XPayEG_Constants::account_refused_currencies_option( $live ), $refused, false );
+		} elseif ( isset( $account['supportedCurrencies'] ) && is_array( $account['supportedCurrencies'] ) ) {
+			delete_option( XPayEG_Constants::account_refused_currencies_option( $live ) );
+		}
+		$map = self::currency_methods( $account );
 		if ( array() !== $map ) {
 			update_option( XPayEG_Constants::account_methods_option( $live ), $map, false );
 			// The row set may have changed with the map; put the checkout's
@@ -1142,6 +1165,65 @@ class XPayEG_Gateway extends WC_Payment_Gateway {
 				delete_option( 'xpayeg_live_payments_disabled' );
 			}
 		}
+	}
+
+	/**
+	 * Whether XPay states a currency row's decimals differently from the
+	 * plugin's own table. Every amount this plugin sends is converted by
+	 * XPayEG_Money, so such a currency would be charged ten or a hundred
+	 * times off. A row that states no decimals is taken as agreeing.
+	 *
+	 * @param array $row One supportedCurrencies row with a string code.
+	 */
+	private static function decimals_disagree( array $row ): bool {
+		return isset( $row['decimals'] ) && is_numeric( $row['decimals'] ) && XPayEG_Money::decimals( $row['code'] ) !== (int) $row['decimals'];
+	}
+
+	/**
+	 * The account's currencies whose decimals disagree with the plugin's,
+	 * as uppercase codes. Both availability gates refuse them.
+	 *
+	 * @param array $account Decoded GET /account response.
+	 * @return string[]
+	 */
+	private static function refused_currencies( array $account ): array {
+		$refused = array();
+		if ( isset( $account['supportedCurrencies'] ) && is_array( $account['supportedCurrencies'] ) ) {
+			foreach ( $account['supportedCurrencies'] as $row ) {
+				if ( is_array( $row ) && isset( $row['code'] ) && is_string( $row['code'] ) && '' !== $row['code'] && self::decimals_disagree( $row ) ) {
+					$refused[] = strtoupper( $row['code'] );
+				}
+			}
+		}
+		return array_values( array_unique( $refused ) );
+	}
+
+	/**
+	 * The account's currencies as uppercase code => the method types that
+	 * can charge it, in the account's own order.
+	 *
+	 * @param array $account Decoded GET /account response.
+	 * @return array<string, string[]>
+	 */
+	private static function currency_methods( array $account ): array {
+		$map = array();
+		if ( isset( $account['supportedCurrencies'] ) && is_array( $account['supportedCurrencies'] ) ) {
+			foreach ( $account['supportedCurrencies'] as $row ) {
+				if ( ! is_array( $row ) || ! isset( $row['code'] ) || ! is_string( $row['code'] ) || '' === $row['code'] ) {
+					continue;
+				}
+				// A refused currency is left out; refused_currencies() says why.
+				if ( self::decimals_disagree( $row ) ) {
+					continue;
+				}
+				$types = array();
+				if ( isset( $row['paymentMethodTypes'] ) && is_array( $row['paymentMethodTypes'] ) ) {
+					$types = array_values( array_unique( array_filter( $row['paymentMethodTypes'], 'is_string' ) ) );
+				}
+				$map[ strtoupper( $row['code'] ) ] = $types;
+			}
+		}
+		return $map;
 	}
 
 	/**
@@ -1337,16 +1419,8 @@ class XPayEG_Gateway extends WC_Payment_Gateway {
 		$account = $this->api_client()->get_account( XPayEG_Api_Client::SHOPPER_READ_TIMEOUT_SECONDS );
 		$this->cache_account_facts( $account );
 
-		$chargeable = array();
-		if ( isset( $account['supportedCurrencies'] ) && is_array( $account['supportedCurrencies'] ) ) {
-			foreach ( $account['supportedCurrencies'] as $row ) {
-				if ( ! is_array( $row ) || ! isset( $row['code'], $row['paymentMethodTypes'] ) || strtoupper( (string) $row['code'] ) !== strtoupper( $currency ) || ! is_array( $row['paymentMethodTypes'] ) ) {
-					continue;
-				}
-				$chargeable = array_values( array_unique( array_filter( $row['paymentMethodTypes'], 'is_string' ) ) );
-				break;
-			}
-		}
+		$methods    = self::currency_methods( $account );
+		$chargeable = isset( $methods[ strtoupper( $currency ) ] ) ? $methods[ strtoupper( $currency ) ] : array();
 
 		return array_values( array_intersect( $this->enabled_method_types(), $chargeable ) );
 	}
@@ -1552,12 +1626,10 @@ class XPayEG_Gateway extends WC_Payment_Gateway {
 	 *      submit with a message naming why.
 	 *   2. No payment intent recorded, so there is nothing to refund
 	 *      against; XPayEG_Refund_Service throws not_configured on sight.
-	 *   3. Not currency. A store priced in something other than EGP can be
-	 *      refunded in full OR in part. A full refund leaves the amount
-	 *      unstated and the platform returns the whole remaining balance;
-	 *      a partial one is converted at the rate the session locked
-	 *      (XPayEG_Fx) and checked against the presentment mirror before it
-	 *      is sent. Currency is not a reason to withhold the button.
+	 *   3. Not currency. A refund is stated in the order's own currency,
+	 *      whatever the card was charged in, and XPay converts what goes
+	 *      back to the card at the rate the payment was taken at. Currency
+	 *      is not a reason to withhold the button.
 	 *
 	 * @param WC_Order|false $order Order being viewed.
 	 * @return bool

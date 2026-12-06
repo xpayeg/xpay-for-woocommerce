@@ -30,6 +30,7 @@ class CurrencyGateTest extends XPayEG_Integration_Test_Case {
 		// next test: the per-plane test writes the live one.
 		delete_option( XPayEG_Constants::account_methods_option( false ) );
 		delete_option( XPayEG_Constants::account_methods_option( true ) );
+		delete_option( XPayEG_Constants::account_refused_currencies_option( false ) );
 		update_option( 'woocommerce_currency', 'EGP' );
 		parent::tear_down();
 	}
@@ -67,6 +68,21 @@ class CurrencyGateTest extends XPayEG_Integration_Test_Case {
 		update_option( 'woocommerce_currency', 'JPY' );
 
 		$this->assertFalse( $this->available() );
+	}
+
+	/**
+	 * A currency XPay states with other decimals than the plugin converts
+	 * with is hidden even when it is the account's only currency, which
+	 * leaves the map empty and would otherwise fall back to the platform
+	 * list.
+	 */
+	public function test_a_refused_currency_stays_hidden_without_a_map(): void {
+		delete_option( XPayEG_Constants::account_methods_option( false ) );
+		update_option( XPayEG_Constants::account_refused_currencies_option( false ), array( 'KWD' ) );
+		update_option( 'woocommerce_currency', 'KWD' );
+
+		$this->assertFalse( $this->available(), 'KWD is on the platform list; the refusal must still win.' );
+		$this->assertSame( array(), ( new XPayEG_Gateway() )->accepted_types_for_currency( 'KWD' ), 'No session may be created for it either.' );
 	}
 
 	public function test_the_cache_is_per_plane(): void {

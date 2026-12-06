@@ -50,8 +50,8 @@ final class XPayEG_Event_Names {
 	/*
 	 * Refund mirroring. 'charge.refunded' is the money-settled signal
 	 * (fires only for SUCCEEDED refunds; data.object is a CHARGE whose
-	 * refunds[] each carry id/amount/currency/status and a per-refund
-	 * presentmentDetails mirror); 'refund.failed' is the decline
+	 * refunds[] each carry id/amount/currency/status, the amount in the
+	 * payment's price currency); 'refund.failed' is the decline
 	 * (data.object is a REFUND with failureReason). Neither object
 	 * carries metadata — correlation goes through paymentIntentId.
 	 * 'refund.created' fires for pending creates too, so it is NOT a
