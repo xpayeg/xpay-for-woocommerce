@@ -176,6 +176,7 @@ class ConnectTest extends XPayEG_Integration_Test_Case {
 		$this->assertSame( array( XPayEG_Connect::callback_url() ), $sent['redirect_uris'] );
 		$this->assertSame( 'none', $sent['token_endpoint_auth_method'] );
 		$this->assertStringContainsString( 'example.org', $sent['client_name'], 'The consent screen and the minted key are named after this; a nameless client identifies nothing.' );
+		$this->assertArrayNotHasKey( 'X-API-Version', $registrations[0]['headers'], 'Sign-in is not part of the versioned API.' );
 
 		$client = get_option( XPayEG_Constants::OPTION_CONNECT_CLIENT );
 		$this->assertSame( 'cid_test_1', $client['client_id'] );

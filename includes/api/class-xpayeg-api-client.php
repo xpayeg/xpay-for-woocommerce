@@ -256,6 +256,7 @@ class XPayEG_Api_Client {
 			'Authorization' => 'Bearer ' . $this->api_key,
 			'Content-Type'  => 'application/json',
 			'User-Agent'    => 'XPay-WooCommerce/' . XPAYEG_VERSION . '; ' . home_url(),
+			'X-API-Version' => XPayEG_Constants::API_VERSION,
 		);
 
 		$request_body = null;

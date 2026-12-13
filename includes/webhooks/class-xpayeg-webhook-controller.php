@@ -85,6 +85,8 @@ class XPayEG_Webhook_Controller {
 			)
 		);
 
+		self::note_api_version( $event, $event_id );
+
 		try {
 			self::apply_event( (string) $event['type'], $event_id, $event['data']['object'] );
 		} catch ( XPayEG_Api_Exception $e ) {
@@ -692,6 +694,31 @@ class XPayEG_Webhook_Controller {
 		$processed[] = $event_id;
 		$order->update_meta_data( XPayEG_Constants::META_PROCESSED_EVENTS, array_slice( $processed, -1 * self::PROCESSED_EVENTS_KEPT ) );
 		$order->save();
+	}
+
+	/**
+	 * Only an endpoint without this plugin's API version (added by hand in
+	 * the XPay dashboard, or not yet replaced after an update) sends events
+	 * in another one. The event is still applied; the log says why a
+	 * status may not have matched. Events sent before XPay dated its
+	 * versions carry no date and are not flagged.
+	 *
+	 * @param array  $event    Verified event envelope.
+	 * @param string $event_id Event id, for the log.
+	 */
+	private static function note_api_version( array $event, string $event_id ): void {
+		$api_version = isset( $event['api_version'] ) && is_string( $event['api_version'] ) ? $event['api_version'] : '';
+		if ( 1 !== preg_match( '/^\d{4}-\d{2}-\d{2}$/', $api_version ) || XPayEG_Constants::API_VERSION === $api_version ) {
+			return;
+		}
+		XPayEG_Logger::error(
+			'webhook.api_version_mismatch',
+			array(
+				'event_id'    => $event_id,
+				'api_version' => $api_version,
+				'expected'    => XPayEG_Constants::API_VERSION,
+			)
+		);
 	}
 
 	/**

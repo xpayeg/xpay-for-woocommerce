@@ -62,6 +62,7 @@ class XPayEG_Webhook_Configurator {
 				'url'           => $url,
 				'enabledEvents' => XPayEG_Event_Names::SUBSCRIBED,
 				'description'   => 'WooCommerce (' . home_url() . ')',
+				'apiVersion'    => XPayEG_Constants::API_VERSION,
 			),
 			// Time-keyed on purpose: every save that reaches here MEANS a
 			// fresh endpoint (the old one is deleted below), while a
@@ -204,9 +205,10 @@ class XPayEG_Webhook_Configurator {
 	}
 
 	/**
-	 * After a plugin update: bring each configured plane's event list in
-	 * step with this version's, silently, and only when the platform's
-	 * copy actually differs. Stripe reconfigures on update the same way.
+	 * After a plugin update: bring each configured plane's endpoint in
+	 * step with this version's event list and API version, silently, and
+	 * only when the platform's copy actually differs. Stripe reconfigures
+	 * on update the same way.
 	 */
 	public static function maybe_reconfigure_on_update(): void {
 		$settings = self::settings();
@@ -236,7 +238,10 @@ class XPayEG_Webhook_Configurator {
 				$current = isset( $existing['enabledEvents'] ) && is_array( $existing['enabledEvents'] ) ? $existing['enabledEvents'] : array();
 				sort( $desired );
 				sort( $current );
-				if ( $desired === $current ) {
+				// An endpoint without this version (null: it follows the
+				// account's) would change shape when the merchant upgrades.
+				$version = $existing['apiVersion'] ?? null;
+				if ( $desired === $current && XPayEG_Constants::API_VERSION === $version ) {
 					continue;
 				}
 

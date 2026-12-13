@@ -56,6 +56,14 @@ final class XPayEG_Constants {
 		return self::api_base() . '/api/auth';
 	}
 
+	/**
+	 * The XPay API version this plugin is written for. Sent on every API
+	 * request and set on the webhook endpoint it creates, so what the
+	 * plugin reads never changes when the merchant upgrades their
+	 * account's API version.
+	 */
+	const API_VERSION = '2026-06-01';
+
 	/*
 	 * Connect with XPay state, both halves.
 	 *

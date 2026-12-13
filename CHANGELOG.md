@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.1
+
+### Patch Changes
+
+- The plugin keeps working when you upgrade your XPay account's API version.
+- Tested with WordPress 7.2.
+
 ## 1.2.0
 
 ### Minor Changes

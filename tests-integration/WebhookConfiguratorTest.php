@@ -112,6 +112,7 @@ class WebhookConfiguratorTest extends XPayEG_Integration_Test_Case {
 				'url'           => $url,
 				'status'        => 'enabled',
 				'enabledEvents' => XPayEG_Event_Names::SUBSCRIBED,
+				'apiVersion'    => XPayEG_Constants::API_VERSION,
 				'livemode'      => false,
 			),
 			$extra
@@ -156,6 +157,11 @@ class WebhookConfiguratorTest extends XPayEG_Integration_Test_Case {
 		$body = json_decode( $this->sent( 'POST', '/webhook-endpoints' )[0]['body'], true );
 		$this->assertSame( XPayEG_Webhook_Configurator::webhook_url(), $body['url'] );
 		$this->assertSame( XPayEG_Event_Names::SUBSCRIBED, $body['enabledEvents'], 'Every subscribed event, exactly.' );
+		$this->assertSame( '2026-06-01', $body['apiVersion'], 'The endpoint must keep the version the plugin reads, whatever the account is upgraded to.' );
+
+		foreach ( $this->requests as $request ) {
+			$this->assertSame( '2026-06-01', $request['headers']['X-API-Version'] ?? null, $request['method'] . ' ' . $request['url'] . ' went out without the API version the plugin is written for.' );
+		}
 	}
 
 	public function test_a_reinstall_deletes_the_endpoint_the_old_install_left_behind(): void {
@@ -320,5 +326,54 @@ class WebhookConfiguratorTest extends XPayEG_Integration_Test_Case {
 
 		$this->assertCount( 1, $this->sent( 'POST', '/webhook-endpoints' ) );
 		$this->assertSame( 'whsec_replacement', get_option( 'woocommerce_xpayeg_settings' )['test_webhook_secret'] );
+	}
+
+	/**
+	 * An endpoint an older plugin made after XPay dated its versions has
+	 * none of its own (null), so it would follow the account's version
+	 * once the merchant upgrades. The update replaces it; one already on
+	 * the plugin's version is left alone (first half of the test above).
+	 *
+	 * @dataProvider unpinned_versions
+	 * @param string|null $version The listed endpoint's apiVersion.
+	 */
+	public function test_a_plugin_update_replaces_an_endpoint_without_this_version( ?string $version ): void {
+		XPayEG_Webhook_Configurator::merge_settings(
+			array(
+				'test_api_key'        => 'rk_test_wh1',
+				'test_webhook_secret' => 'whsec_v1',
+				'test_webhook_data'   => array(
+					'id'     => 'we_v1',
+					'url'    => XPayEG_Webhook_Configurator::webhook_url(),
+					'secret' => 'rk_test_wh1',
+				),
+			)
+		);
+		$this->answer(
+			'GET',
+			'/webhook-endpoints',
+			200,
+			array(
+				'object' => 'list',
+				'data'   => array( $this->endpoint_body( 'we_v1', XPayEG_Webhook_Configurator::webhook_url(), array( 'apiVersion' => $version ) ) ),
+			)
+		);
+		$this->answer( 'POST', '/webhook-endpoints', 201, $this->endpoint_body( 'we_replacement', XPayEG_Webhook_Configurator::webhook_url(), array( 'secret' => 'whsec_replacement' ) ) );
+		$this->answer( 'DELETE', '/webhook-endpoints/we_v1', 204, array() );
+
+		XPayEG_Webhook_Configurator::maybe_reconfigure_on_update();
+
+		$created = $this->sent( 'POST', '/webhook-endpoints' );
+		$this->assertCount( 1, $created );
+		$this->assertSame( '2026-06-01', json_decode( $created[0]['body'], true )['apiVersion'] );
+		$this->assertCount( 1, $this->sent( 'DELETE', '/webhook-endpoints/we_v1' ), 'The unpinned endpoint must go, or it keeps delivering.' );
+		$this->assertSame( 'whsec_replacement', get_option( 'woocommerce_xpayeg_settings' )['test_webhook_secret'] );
+	}
+
+	public function unpinned_versions(): array {
+		return array(
+			'follows the account' => array( null ),
+			'a newer version'     => array( '2026-12-10' ),
+		);
 	}
 }
