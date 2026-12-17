@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.2
+
+### Patch Changes
+
+- Tested with WooCommerce 11.4 and PHP 8.6.
+
 ## 1.2.1
 
 ### Patch Changes

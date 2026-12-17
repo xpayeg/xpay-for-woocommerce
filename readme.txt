@@ -4,7 +4,7 @@ Tags: woocommerce, payments, payment gateway, egypt, valu
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -106,6 +106,10 @@ Yes. If customers return to the cart after paying and you do not use a working W
 6. The XPay panel on a WooCommerce order, for support and reconciliation.
 
 == Changelog ==
+
+= 1.2.2 =
+
+* Tested with WooCommerce 11.4 and PHP 8.6.
 
 = 1.2.1 =
 
